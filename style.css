@@ -1,202 +1,452 @@
 /* 共享颜色和各主题的 CSS 变量，下面的组件用 var() 读取。 */
 :root {
+    /* 让浏览器使用浅色模式绘制原生控件等界面。 */
     color-scheme: light;
+    /* 搜索和待办卡片共用的大圆角。 */
     --radius-lg: 26px;
+    /* 完成任务等成功状态的强调色。 */
     --success: #168358;
+    /* 删除等危险操作的强调色。 */
     --danger: #ad3a50;
+    /* 危险操作使用的浅背景色。 */
     --danger-soft: #ffeff3;
+    /* 待办优先级标签的默认浅底与深字配色。 */
+    --priority-high-bg: #ffe3e7;
+    --priority-high-ink: #bd3f54;
+    --priority-medium-bg: #fff0d9;
+    --priority-medium-ink: #a25c18;
+    --priority-low-bg: #dcf7ea;
+    --priority-low-ink: #197d59;
 }
 
-:root, [data-palette="violet"] {
+/* 柔和紫主题也是页面的默认配色，预览色板共用这组变量。 */
+:root,
+[data-palette="violet"] {
+    /* 页面底色，也是背景渐变的起始色。 */
     --bg-deep: #101426;
+    /* 背景渐变的中间色。 */
     --bg-blue: #1c2451;
+    /* 背景渐变的结束色。 */
     --bg-end: #442b62;
+    /* 页面左上方主光晕的颜色。 */
     --glow-main: rgba(102, 126, 234, 0.55);
+    /* 页面右侧及搜索卡片装饰光晕的颜色。 */
     --glow-extra: rgba(236, 113, 157, 0.34);
-    --card: #f4f3fa;
+    /* 搜索和待办卡片的半透明背景色，配合毛玻璃透出背景粒子。 */
+    --card: rgba(244, 243, 250, 0.86);
+    /* 输入框和按钮等控件的基础背景色。 */
     --surface: #fff;
+    /* 悬停、选中或需要轻微区分时使用的背景色。 */
     --surface-soft: #edecf8;
+    /* 主要文字的颜色。 */
     --ink: #19213a;
+    /* 日期、提示等次要文字的颜色。 */
     --muted: #58617e;
+    /* 控件边框和分隔线的颜色。 */
     --line: #d9daeb;
+    /* 按钮、滑块和选中状态使用的主色。 */
     --primary: #5655bd;
+    /* 焦点轮廓、图标等细节使用的强调色。 */
     --primary-dark: #4f5fc6;
+    /* 按钮和色点渐变的结束色。 */
     --primary-end: #794899;
+    /* 主色背景上的文字或图标颜色。 */
     --on-primary: #fff;
+    /* 粒子圆点的 RGB 分量，绘制时由 JavaScript 补上不透明度。 */
     --star-dot: 255, 255, 255;
+    /* 粒子之间连线的 RGB 分量。 */
     --star-line: 205, 220, 255;
+    /* 鼠标附近粒子效果的 RGB 分量。 */
     --star-mouse: 255, 190, 205;
+    /* 卡片共用的阴影，包含水平偏移、垂直偏移、模糊半径和颜色。 */
     --shadow: 0 22px 60px rgba(5, 10, 32, 0.24);
+    /* 顶部无框大时钟与问候语在深紫背景上的浅色前景。 */
+    --hero-ink: #f7f8ff;
+    --hero-muted: rgba(235, 239, 255, 0.78);
+    --hero-chip-bg: rgba(255, 255, 255, 0.14);
+    --hero-shadow: 0 10px 34px rgba(8, 12, 34, 0.36);
 }
 
-[data-theme="light"], [data-palette="light"] {
+/* 浅色主题和对应的预览色板。 */
+[data-theme="light"],
+[data-palette="light"] {
+    /* 页面底色，也是背景渐变的起始色。 */
     --bg-deep: #f0f2f5;
+    /* 背景渐变的中间色。 */
     --bg-blue: #f8fafc;
+    /* 背景渐变的结束色。 */
     --bg-end: #e3e8ee;
+    /* 页面左上方主光晕的颜色。 */
     --glow-main: #fff;
+    /* 页面右侧及搜索卡片装饰光晕的颜色。 */
     --glow-extra: rgba(169, 180, 194, 0.22);
-    --card: #fff;
+    /* 搜索和待办卡片的半透明背景色。 */
+    --card: rgba(255, 255, 255, 0.84);
+    /* 输入框和按钮等控件的基础背景色。 */
     --surface: #fff;
+    /* 悬停、选中或需要轻微区分时使用的背景色。 */
     --surface-soft: #f0f3f6;
+    /* 主要文字的颜色。 */
     --ink: #1f2328;
+    /* 日期、提示等次要文字的颜色。 */
     --muted: #57606a;
+    /* 控件边框和分隔线的颜色。 */
     --line: #d0d7de;
+    /* 按钮、滑块和选中状态使用的主色。 */
     --primary: #30363d;
+    /* 焦点轮廓、图标等细节使用的强调色。 */
     --primary-dark: #30363d;
+    /* 按钮和色点渐变的结束色。 */
     --primary-end: #454e59;
+    /* 粒子圆点的 RGB 分量，绘制时由 JavaScript 补上不透明度。 */
     --star-dot: 133, 150, 172;
+    /* 粒子之间连线的 RGB 分量。 */
     --star-line: 145, 160, 178;
+    /* 鼠标附近粒子效果的 RGB 分量。 */
     --star-mouse: 100, 118, 145;
+    /* 卡片共用的阴影，包含水平偏移、垂直偏移、模糊半径和颜色。 */
     --shadow: 0 18px 54px rgba(44, 60, 79, 0.13);
+    /* 顶部无框大时钟在极简浅色背景上的深色前景。 */
+    --hero-ink: #1f2328;
+    --hero-muted: rgba(31, 35, 40, 0.66);
+    --hero-chip-bg: rgba(31, 35, 40, 0.07);
+    --hero-shadow: 0 6px 24px rgba(44, 60, 79, 0.08);
 }
 
-[data-theme="dark"], [data-palette="dark"] {
+/* 深色主题和对应的预览色板。 */
+[data-theme="dark"],
+[data-palette="dark"] {
+    /* 页面底色，也是背景渐变的起始色。 */
     --bg-deep: #0d1117;
+    /* 背景渐变的中间色。 */
     --bg-blue: #141820;
+    /* 背景渐变的结束色。 */
     --bg-end: #1b212c;
+    /* 页面左上方主光晕的颜色。 */
     --glow-main: rgba(59, 74, 96, 0.32);
+    /* 页面右侧及搜索卡片装饰光晕的颜色。 */
     --glow-extra: rgba(91, 107, 130, 0.20);
-    --card: #171d26;
+    /* 搜索和待办卡片的半透明背景色。 */
+    --card: rgba(23, 29, 38, 0.84);
+    /* 输入框和按钮等控件的基础背景色。 */
     --surface: #10161e;
+    /* 悬停、选中或需要轻微区分时使用的背景色。 */
     --surface-soft: #222b37;
+    /* 主要文字的颜色。 */
     --ink: #f0f3f6;
+    /* 日期、提示等次要文字的颜色。 */
     --muted: #aab5c3;
+    /* 控件边框和分隔线的颜色。 */
     --line: #394453;
+    /* 按钮、滑块和选中状态使用的主色。 */
     --primary: #b6cded;
+    /* 焦点轮廓、图标等细节使用的强调色。 */
     --primary-dark: #b6cded;
+    /* 按钮和色点渐变的结束色。 */
     --primary-end: #91aecf;
+    /* 主色背景上的文字或图标颜色。 */
     --on-primary: #102033;
+    /* 粒子圆点的 RGB 分量，绘制时由 JavaScript 补上不透明度。 */
     --star-dot: 184, 200, 224;
+    /* 粒子之间连线的 RGB 分量。 */
     --star-line: 114, 142, 181;
+    /* 鼠标附近粒子效果的 RGB 分量。 */
     --star-mouse: 174, 200, 235;
+    /* 卡片共用的阴影，包含水平偏移、垂直偏移、模糊半径和颜色。 */
     --shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
+    /* 顶部无框大时钟在石墨深色背景上的浅色前景。 */
+    --hero-ink: #f3f6fb;
+    --hero-muted: rgba(212, 222, 236, 0.76);
+    --hero-chip-bg: rgba(255, 255, 255, 0.1);
+    --hero-shadow: 0 10px 32px rgba(0, 0, 0, 0.44);
 }
 
+/* 应用深色主题时，补充原生控件和警示配色。 */
 :root[data-theme="dark"] {
+    /* 让浏览器使用深色模式绘制原生控件等界面。 */
     color-scheme: dark;
+    /* 删除等危险操作的强调色。 */
     --danger: #ff9eac;
+    /* 危险操作使用的浅背景色。 */
     --danger-soft: #462630;
+    /* 深色主题下的低饱和优先级标签配色。 */
+    --priority-high-bg: rgba(244, 88, 114, 0.22);
+    --priority-high-ink: #ff9eac;
+    --priority-medium-bg: rgba(245, 166, 35, 0.2);
+    --priority-medium-ink: #ffd08a;
+    --priority-low-bg: rgba(46, 204, 140, 0.18);
+    --priority-low-ink: #7ae5b8;
 }
 
-[data-theme="blue"], [data-palette="blue"] {
+/* 科技蓝主题和对应的预览色板。 */
+[data-theme="blue"],
+[data-palette="blue"] {
+    /* 页面底色，也是背景渐变的起始色。 */
     --bg-deep: #ddeeff;
+    /* 背景渐变的中间色。 */
     --bg-blue: #eaf5ff;
+    /* 背景渐变的结束色。 */
     --bg-end: #bfdcf4;
+    /* 页面左上方主光晕的颜色。 */
     --glow-main: rgba(124, 190, 255, 0.40);
+    /* 页面右侧及搜索卡片装饰光晕的颜色。 */
     --glow-extra: rgba(99, 200, 217, 0.28);
-    --card: #f8fcff;
+    /* 搜索和待办卡片的半透明背景色。 */
+    --card: rgba(248, 252, 255, 0.84);
+    /* 输入框和按钮等控件的基础背景色。 */
     --surface: #fff;
+    /* 悬停、选中或需要轻微区分时使用的背景色。 */
     --surface-soft: #e7f2fc;
+    /* 主要文字的颜色。 */
     --ink: #122944;
+    /* 日期、提示等次要文字的颜色。 */
     --muted: #465e75;
+    /* 控件边框和分隔线的颜色。 */
     --line: #c2d7ea;
+    /* 按钮、滑块和选中状态使用的主色。 */
     --primary: #0f6cbd;
+    /* 焦点轮廓、图标等细节使用的强调色。 */
     --primary-dark: #14558f;
+    /* 按钮和色点渐变的结束色。 */
     --primary-end: #1855a0;
+    /* 粒子圆点的 RGB 分量，绘制时由 JavaScript 补上不透明度。 */
     --star-dot: 83, 138, 189;
+    /* 粒子之间连线的 RGB 分量。 */
     --star-line: 94, 158, 213;
+    /* 鼠标附近粒子效果的 RGB 分量。 */
     --star-mouse: 24, 114, 157;
+    /* 卡片共用的阴影，包含水平偏移、垂直偏移、模糊半径和颜色。 */
     --shadow: 0 18px 54px rgba(25, 75, 124, 0.16);
+    /* 顶部无框大时钟在科技蓝浅底上的深海蓝前景。 */
+    --hero-ink: #102a46;
+    --hero-muted: rgba(18, 41, 68, 0.72);
+    --hero-chip-bg: rgba(15, 108, 189, 0.1);
+    --hero-shadow: 0 6px 24px rgba(25, 75, 124, 0.12);
 }
 
-[data-theme="monet"], [data-palette="monet"] {
+/* 莫奈主题用 color-mix() 按比例将选中色与其他颜色混合。 */
+[data-theme="monet"],
+[data-palette="monet"] {
+    /* 莫奈主题的基础色，第二个参数是在没有取色时使用的颜色。 */
     --seed: var(--monet-seed, #5879b9);
+    /* 页面底色，也是背景渐变的起始色，由基础色按给定比例混合得到。 */
     --bg-deep: color-mix(in srgb, var(--seed) 21%, #f3f6fb);
+    /* 背景渐变的中间色，由基础色按给定比例混合得到。 */
     --bg-blue: color-mix(in srgb, var(--seed) 8%, #f8fafc);
+    /* 背景渐变的结束色，由基础色按给定比例混合得到。 */
     --bg-end: color-mix(in srgb, var(--seed) 43%, #f0f4fa);
+    /* 页面左上方主光晕的颜色，由基础色按给定比例混合得到。 */
     --glow-main: color-mix(in srgb, var(--seed) 38%, transparent);
+    /* 页面右侧及搜索卡片装饰光晕的颜色，由基础色按给定比例混合得到。 */
     --glow-extra: color-mix(in srgb, var(--seed) 20%, transparent);
-    --card: color-mix(in srgb, var(--seed) 6%, white);
+    /* 搜索和待办卡片的半透明背景色，由基础色按给定比例混合得到。 */
+    --card: color-mix(in srgb, var(--seed) 7%, rgba(255, 255, 255, 0.86));
+    /* 输入框和按钮等控件的基础背景色。 */
     --surface: #fff;
+    /* 悬停、选中或需要轻微区分时使用的背景色，由基础色按给定比例混合得到。 */
     --surface-soft: color-mix(in srgb, var(--seed) 12%, #f8fafc);
+    /* 主要文字的颜色。 */
     --ink: #172438;
+    /* 日期、提示等次要文字的颜色。 */
     --muted: #4b596a;
+    /* 控件边框和分隔线的颜色，由基础色按给定比例混合得到。 */
     --line: color-mix(in srgb, var(--seed) 19%, #d6dce6);
+    /* 按钮、滑块和选中状态使用的主色，由基础色按给定比例混合得到。 */
     --primary: color-mix(in srgb, var(--seed) 40%, #081728);
+    /* 焦点轮廓、图标等细节使用的强调色，由基础色按给定比例混合得到。 */
     --primary-dark: color-mix(in srgb, var(--seed) 33%, #071421);
+    /* 按钮和色点渐变的结束色，由基础色按给定比例混合得到。 */
     --primary-end: color-mix(in srgb, var(--seed) 41%, #111529);
+    /* 粒子圆点的 RGB 分量，绘制时由 JavaScript 补上不透明度。 */
     --star-dot: var(--monet-star, 100, 120, 145);
+    /* 粒子之间连线的 RGB 分量。 */
     --star-line: var(--star-dot);
+    /* 鼠标附近粒子效果的 RGB 分量。 */
     --star-mouse: var(--star-dot);
+    /* 卡片共用的阴影，包含水平偏移、垂直偏移、模糊半径和颜色。 */
     --shadow: 0 18px 54px rgba(40, 55, 76, 0.18);
+    /* 顶部无框大时钟在莫奈背景上的自适应深色前景。 */
+    --hero-ink: color-mix(in srgb, var(--seed) 32%, #111c2d);
+    --hero-muted: color-mix(in srgb, var(--seed) 24%, #425066);
+    --hero-chip-bg: color-mix(in srgb, var(--seed) 12%, transparent);
+    --hero-shadow: 0 6px 24px color-mix(in srgb, var(--seed) 16%, transparent);
 }
 
-* { box-sizing: border-box; }
+/* 给页面元素统一设置盒模型。 */
+* {
+    /* 设定的宽高包含内边距和边框。 */
+    box-sizing: border-box;
+}
 
+/* 给整份页面设置最小宽度和底色。 */
 html {
+    /* 限制元素可以缩小到的最小宽度。 */
     min-width: 320px;
+    /* 从 CSS 变量读取背景色，切换主题时颜色会跟着变。 */
     background: var(--bg-deep);
 }
 
 /* 全页的留白、字体和渐变背景。 */
 body {
+    /* 让页面主体至少与小视口等高，移动端显示浏览器工具栏时也能适应。 */
     min-height: 100svh;
+    /* 清除元素的外边距。 */
     margin: 0;
+    /* 用 clamp() 在上下限之间按视口宽度调整内边距。 */
     padding: clamp(22px, 5vw, 64px) 18px calc(84px + env(safe-area-inset-bottom));
+    /* 裁掉水平方向溢出的内容并隐藏横向滚动条。 */
     overflow-x: hidden;
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
     color: var(--ink);
+    /* 按优先顺序列出字体，找不到前面的字体时使用后面的。 */
     font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    /* 把圆形光晕叠加在页面的线性渐变背景上。 */
     background:
         radial-gradient(circle at 12% 8%, var(--glow-main), transparent 34%),
         radial-gradient(circle at 88% 18%, var(--glow-extra), transparent 30%),
         linear-gradient(145deg, var(--bg-deep), var(--bg-blue) 52%, var(--bg-end));
 }
 
-button, input, select { font: inherit; }
-button, select { -webkit-tap-highlight-color: transparent; }
+/* 让表单控件跟随页面字体。 */
+button,
+input,
+select {
+    /* 继承父元素的字体、字号等文字设置。 */
+    font: inherit;
+}
 
-button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+/* 设置按钮和下拉菜单在触屏点击时的高亮。 */
+button,
+select {
+    /* 设置支持该属性的浏览器里轻触按钮时的高亮色。 */
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 键盘聚焦时显示轮廓，便于找到当前位置。 */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    /* 在元素外设置轮廓，轮廓不占布局空间。 */
     outline: 2px solid var(--primary-dark);
+    /* 让轮廓和元素边缘之间留出距离。 */
     outline-offset: 3px;
 }
 
 /* 粒子画布铺满窗口，pointer-events: none 让它不接收点击。 */
 #canvas {
+    /* 相对视口定位，滚动时保持在窗口中的位置。 */
     position: fixed;
+    /* 四边都贴住定位容器的边缘。 */
     inset: 0;
+    /* 设置元素的叠放顺序，值较大的一般显示在前面。 */
     z-index: 0;
+    /* 让宽度占满容器的可用空间。 */
     width: 100%;
+    /* 让高度占满参照容器。 */
     height: 100%;
+    /* 让鼠标和触摸事件穿过该元素。 */
     pointer-events: none;
+    /* 设置整个元素的不透明度，子元素也会一起变淡。 */
     opacity: 0.72;
 }
 
 /* 主体和搜索卡片的宽度、留白与标题样式。 */
 .page-shell {
+    /* 保留原布局位置，并作为内部绝对定位元素的参照。 */
     position: relative;
+    /* 设置元素的叠放顺序，值较大的一般显示在前面。 */
     z-index: 1;
+    /* 在括号里的候选宽度中取较小的值。 */
     width: min(100%, 760px);
+    /* 上下外边距为零，自动分配左右外边距以居中。 */
     margin: 0 auto;
 }
 
-.search-container, .container {
+/* 待办卡片的毛玻璃基础外观。 */
+.container {
     border: 1px solid var(--line);
     background: var(--card);
     box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(18px);
     backdrop-filter: blur(18px);
 }
 
-.search-container {
-    position: relative;
-    overflow: hidden;
-    padding: clamp(25px, 5vw, 42px);
-    border-radius: var(--radius-lg);
+/* 参考青柠起始页：顶部居中无框超大时钟 + 问候日期 + 悬浮胶囊搜索栏。 */
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(18px, 6vh, 62px) 0 8px;
+    text-align: center;
     animation: rise-in 0.55s ease-out both;
 }
 
-.search-container::after {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 160px;
-    height: 160px;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--glow-extra), transparent 68%);
-    content: "";
-    pointer-events: none;
+.hero-clock-area {
+    margin-bottom: clamp(22px, 4vw, 34px);
 }
 
-.eyebrow, .section-kicker {
+/* 可点击的大时钟按钮，悬停轻微上浮，点击可切换显示秒数。 */
+.hero-clock-btn {
+    padding: 4px 14px;
+    border: 0;
+    border-radius: 22px;
+    background: transparent;
+    color: var(--hero-ink);
+    cursor: pointer;
+    transition: transform 0.24s ease, opacity 0.24s ease;
+}
+
+.hero-clock-btn:hover {
+    transform: scale(1.025);
+}
+
+.hero-clock-btn:active {
+    transform: scale(0.99);
+}
+
+/* 超大号优雅居中时钟，采用等宽数字防止跳动。 */
+.hero-clock {
+    display: inline-flex;
+    align-items: baseline;
+    font-size: clamp(4.1rem, 12vw, 6.4rem);
+    font-weight: 350;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    text-shadow: var(--hero-shadow);
+    user-select: none;
+}
+
+/* 秒数略小且更柔和，保持主视觉层次清晰。 */
+.hero-clock-sec {
+    font-size: 0.42em;
+    font-weight: 400;
+    opacity: 0.72;
+    margin-left: 2px;
+}
+
+/* 大时钟正下方的居中日期与动态问候行。 */
+.hero-greeting-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px 0 0;
+    color: var(--hero-muted);
+    font-size: clamp(0.92rem, 2.2vw, 1.04rem);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.hero-sep {
+    opacity: 0.55;
+}
+
+/* 待办区小标签。 */
+.section-kicker {
     margin: 0 0 10px;
     color: var(--primary-dark);
     font-size: 0.72rem;
@@ -205,44 +455,282 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
     text-transform: uppercase;
 }
 
-.search-container h1, .header h2 {
+/* 待办卡片标题的基础样式。 */
+.header h2 {
     margin: 0;
     color: var(--ink);
     letter-spacing: -0.04em;
 }
 
-.search-container h1 {
-    max-width: 560px;
-    font-size: clamp(1.8rem, 5vw, 3rem);
-    line-height: 1.1;
+/* 青柠风一体式悬浮毛玻璃圆角胶囊搜索栏。 */
+.search-pill {
+    display: flex;
+    align-items: center;
+    width: min(100%, 620px);
+    padding: 6px 7px 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+    transition: width 0.28s ease, border-color 0.22s ease, box-shadow 0.24s ease, transform 0.24s ease, background 0.22s ease;
 }
 
-.search-hint { margin: 12px 0 25px; color: var(--muted); font-size: 0.9rem; }
+/* 聚焦搜索栏时轻微舒展并亮起柔和主题光圈。 */
+.search-pill:focus-within {
+    width: min(100%, 664px);
+    border-color: var(--primary);
+    background: var(--surface);
+    box-shadow: var(--shadow), 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent);
+    transform: translateY(-1px);
+}
 
-kbd {
-    display: inline-grid;
-    min-width: 22px;
+.search-pill .search-engine-select {
+    flex: 0 0 auto;
+    padding: 10px 8px 10px 6px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.search-pill .search-engine-select:focus {
+    outline: 0;
+    box-shadow: none;
+}
+
+/* 引擎下拉框与搜索输入框之间的细分隔线。 */
+.search-pill-divider {
+    width: 1px;
     height: 22px;
-    place-items: center;
-    margin: 0 2px;
-    border: 1px solid var(--line);
-    border-bottom-width: 2px;
-    border-radius: 6px;
-    background: var(--surface-soft);
-    color: var(--primary-dark);
+    margin: 0 6px;
+    background: var(--line);
+    flex: 0 0 1px;
+}
+
+.search-pill .search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 11px 10px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.98rem;
+}
+
+.search-pill .search-input:focus {
+    outline: 0;
+    box-shadow: none;
+}
+
+.search-pill .search-input::placeholder {
+    color: var(--muted);
+}
+
+/* 胶囊右侧内嵌圆形/圆角搜索按钮。 */
+.search-pill .search-btn {
+    flex: 0 0 auto;
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+
+/* 搜索提示与打开方式开关在胶囊下方居中轻盈排布。 */
+.search-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 16px;
+    width: min(100%, 640px);
+    margin: 14px 0 0;
+}
+
+.search-hint {
+    margin: 0;
+    color: var(--hero-muted);
+    font-size: 0.82rem;
+    transition: color 0.2s ease;
+}
+
+.search-hint.is-active {
+    color: var(--hero-ink);
+    font-weight: 650;
+}
+
+.search-hint code {
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: var(--hero-chip-bg);
+    color: var(--hero-ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.78rem;
     font-weight: 700;
 }
 
-/* 搜索和添加任务共用的表单布局、输入框与提交按钮。 */
-.search-wrapper, .input-wrapper {
+.search-target-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--hero-muted);
+    font-size: 0.8rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.search-target-toggle input {
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+/* 把快捷键提示里的按键画成轻盈小键帽。 */
+kbd {
+    display: inline-grid;
+    min-width: 20px;
+    height: 20px;
+    place-items: center;
+    margin: 0 2px;
+    border: 1px solid color-mix(in srgb, var(--hero-ink) 22%, transparent);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    background: var(--hero-chip-bg);
+    color: var(--hero-ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* 添加任务主输入行：输入框占满主要宽度，右侧放置添加按钮。 */
+.todo-main-row {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 10px;
 }
 
-.search-engine-select, .search-input, #todoInput, .priority-select {
+/* 第二行紧凑属性编辑栏：小巧优先级选择器 + 截止时间编辑区。 */
+.todo-meta-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-top: 10px;
+}
+
+.todo-meta-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.todo-meta-field:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
+}
+
+.meta-field-label {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.todo-due-editor {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 auto;
     min-width: 0;
+}
+
+.todo-due-field {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+/* 优先级下拉框保持紧凑，仅占内容所需宽度。 */
+.priority-select {
+    width: auto;
+    padding: 5px 4px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.84rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.priority-select:focus {
+    outline: 0;
+}
+
+/* 截止时间选择器外观。 */
+.due-input {
+    min-width: 0;
+    padding: 4px 2px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+}
+
+.due-input:focus {
+    outline: 0;
+}
+
+/* 快捷截止时间胶囊按钮（今晚 / 明晚 / 清除）。 */
+.due-quick-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.due-quick-btn {
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+
+.due-quick-btn:hover {
+    border-color: var(--primary);
+    background: var(--surface);
+    color: var(--primary-dark);
+}
+
+.due-clear-btn {
+    color: var(--danger);
+}
+
+.due-clear-btn:hover {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+/* 待办主输入框外观。 */
+#todoInput {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 15px;
     border: 1px solid var(--line);
     border-radius: 13px;
     background: var(--surface);
@@ -250,21 +738,23 @@ kbd {
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.search-engine-select, .search-input, #todoInput, .priority-select { padding: 13px 15px; }
-.search-input, #todoInput { width: 100%; }
-.search-input::placeholder, #todoInput::placeholder { color: var(--muted); }
+#todoInput::placeholder {
+    color: var(--muted);
+}
 
-.search-engine-select:focus, .search-input:focus, #todoInput:focus, .priority-select:focus {
+#todoInput:focus {
     border-color: var(--primary);
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 17%, transparent);
     outline: 0;
 }
 
-.search-btn, .add-btn {
+/* 搜索和添加任务按钮共用的外观。 */
+.search-btn,
+.add-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 6px;
     border: 0;
     border-radius: 13px;
     background: linear-gradient(135deg, var(--primary), var(--primary-end));
@@ -275,129 +765,730 @@ kbd {
     transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
-.search-btn { padding: 0 19px; }
-.add-btn { padding: 0 18px; }
-.search-btn:hover, .add-btn:hover { filter: saturate(1.12) brightness(1.04); transform: translateY(-2px); }
-.search-btn:active, .add-btn:active { transform: translateY(0); }
+.add-btn {
+    padding: 0 18px;
+}
+
+.search-btn:hover,
+.add-btn:hover {
+    filter: saturate(1.12) brightness(1.04);
+    transform: translateY(-1px);
+}
+
+.search-btn:active,
+.add-btn:active {
+    transform: translateY(0);
+}
 
 /* 待办面板、展开状态、筛选、任务条目和空列表提示。 */
-.todo-container { margin-top: 18px; animation: rise-in 0.55s 0.08s ease-out both; }
+.todo-container {
+    margin-top: 26px;
+    animation: rise-in 0.55s 0.14s ease-out both;
+}
 
-.container { padding: clamp(21px, 4vw, 30px); border-radius: var(--radius-lg); }
+/* 待办卡片的内边距和圆角。 */
+.container {
+    /* 用 clamp() 在上下限之间按视口宽度调整内边距。 */
+    padding: clamp(21px, 4vw, 30px);
+    /* 设置边框和背景的圆角半径。 */
+    border-radius: var(--radius-lg);
+}
 
-.header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
-.header h2 { font-size: clamp(1.45rem, 4vw, 2rem); }
-.date { margin: 8px 0 0; color: var(--muted); font-size: 0.88rem; }
+/* 把待办标题和右侧操作按钮放在同一横排。 */
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+}
 
-.toggle-todo-btn {
+/* 待办标题与折叠态未完成数角标同行对齐。 */
+.header-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 待办折叠态也能直观看到的未完成摘要徽章。 */
+.todo-summary-badge {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--primary) 14%, transparent);
+    color: var(--primary-dark);
+    font-size: 0.76rem;
+    font-weight: 750;
+}
+
+.todo-summary-badge.is-done {
+    background: color-mix(in srgb, var(--success) 16%, transparent);
+    color: var(--success);
+}
+
+/* 待办头部右侧按钮组（番茄钟 + 展开折叠）。 */
+.header-actions {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 8px;
     flex: 0 0 auto;
-    padding: 9px 13px;
+}
+
+/* 轻量番茄钟胶囊按钮。 */
+.pomo-chip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 12px;
     border: 1px solid var(--line);
     border-radius: 999px;
     background: var(--surface);
-    color: var(--primary-dark);
+    color: var(--ink);
     cursor: pointer;
     font-size: 0.84rem;
     font-weight: 750;
-    transition: background 0.2s ease, transform 0.2s ease;
+    font-variant-numeric: tabular-nums;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
-.toggle-todo-btn:hover { background: var(--surface-soft); transform: translateY(-1px); }
-.toggle-icon { display: inline-block; font-size: 1.05rem; line-height: 0.8; transition: transform 0.25s ease; }
-.toggle-todo-btn.collapsed .toggle-icon { transform: rotate(-90deg); }
-
-.todo-panel-content {
-    max-height: 4000px;
-    overflow: hidden;
-    padding-top: 26px;
-    opacity: 1;
-    transition: max-height 0.38s ease, opacity 0.28s ease, padding-top 0.38s ease;
+.pomo-chip-btn:hover {
+    background: var(--surface-soft);
+    transform: translateY(-1px);
 }
 
-.todo-panel-content.collapsed { max-height: 0; padding-top: 0; opacity: 0; }
-.input-section { margin: 0 0 20px; }
+.pomo-chip-btn.is-running {
+    border-color: var(--primary);
+    color: var(--primary-dark);
+}
 
-.filter-section { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.pomo-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: background 0.2s ease;
+}
 
-.filter-btn, .clear-btn {
+.pomo-chip-btn.is-running .pomo-dot {
+    background: var(--success);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 25%, transparent);
+    animation: pomo-pulse 1.6s ease-in-out infinite;
+}
+
+/* 番茄钟展开面板。 */
+.pomo-panel {
+    margin-top: 18px;
+    padding: 16px;
     border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface-soft);
+    animation: fade-in 0.22s ease-out both;
+}
+
+.pomo-modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.pomo-mode-btn {
+    padding: 6px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
     background: var(--surface);
     color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 650;
     cursor: pointer;
-    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.filter-btn { padding: 8px 13px; border-radius: 999px; font-size: 0.86rem; }
-.filter-btn:hover { border-color: var(--primary); color: var(--primary-dark); transform: translateY(-1px); }
-.filter-btn.active { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+.pomo-mode-btn.active {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
+}
 
-.stats-section {
+.pomo-display-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    min-height: 42px;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+}
+
+.pomo-time {
+    color: var(--ink);
+    font-size: clamp(1.9rem, 5vw, 2.5rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.pomo-controls {
+    display: inline-flex;
+    gap: 8px;
+}
+
+.pomo-action-btn {
+    padding: 9px 15px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease, filter 0.2s ease;
+}
+
+.pomo-action-btn:hover {
+    background: var(--card);
+    transform: translateY(-1px);
+}
+
+.pomo-action-btn.pomo-primary {
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--primary), var(--primary-end));
+    color: var(--on-primary);
+}
+
+.pomo-action-btn.pomo-primary:hover {
+    filter: brightness(1.06);
+}
+
+/* 单独调整待办标题的字号。 */
+.header h2 {
+    /* 按视口宽度调整字号，并用 clamp() 限制最小和最大值。 */
+    font-size: clamp(1.45rem, 4vw, 2rem);
+}
+
+/* 待办标题下方的日期。 */
+.date {
+    /* 设置元素边框外侧的留白。 */
+    margin: 8px 0 0;
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
     color: var(--muted);
+    /* 以根元素字号为基准，用 rem 设置文字大小。 */
+    font-size: 0.88rem;
+}
+
+/* 待办的展开和折叠按钮。 */
+.toggle-todo-btn {
+    /* 用 Flex 布局内部子项，这种盒子在普通文档流中可同行排列。 */
+    display: inline-flex;
+    /* 让子项沿交叉轴对齐到中间。 */
+    align-items: center;
+    /* 设置相邻子项之间的间距。 */
+    gap: 5px;
+    /* 让子项保持初始尺寸，不参与放大或缩小。 */
+    flex: 0 0 auto;
+    /* 按简写顺序给内容四周留白，两个值时分别管上下和左右。 */
+    padding: 9px 13px;
+    /* 设置边框的宽度、线型和颜色。 */
+    border: 1px solid var(--line);
+    /* 设置很大的圆角，让短而宽的控件呈胶囊形。 */
+    border-radius: 999px;
+    /* 从 CSS 变量读取背景色，切换主题时颜色会跟着变。 */
+    background: var(--surface);
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
+    color: var(--primary-dark);
+    /* 鼠标移入时显示手形指针，提示这里可点击。 */
+    cursor: pointer;
+    /* 以根元素字号为基准，用 rem 设置文字大小。 */
+    font-size: 0.84rem;
+    /* 设置字重，数值越大通常越粗。 */
+    font-weight: 750;
+    /* 指定哪些属性改变时需要过渡，以及时间和缓动方式。 */
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+/* 鼠标悬停时高亮待办展开按钮。 */
+.toggle-todo-btn:hover {
+    /* 从 CSS 变量读取背景色，切换主题时颜色会跟着变。 */
+    background: var(--surface-soft);
+    /* 在垂直方向移动，负值向上。 */
+    transform: translateY(-1px);
+}
+
+/* 设置展开按钮里的箭头及其旋转动画。 */
+.toggle-icon {
+    /* 和文字同行，同时允许设置自身尺寸。 */
+    display: inline-block;
+    /* 以根元素字号为基准，用 rem 设置文字大小。 */
+    font-size: 1.05rem;
+    /* 设置每行文字所占的高度。 */
+    line-height: 0.8;
+    /* 指定哪些属性改变时需要过渡，以及时间和缓动方式。 */
+    transition: transform 0.25s ease;
+}
+
+/* 折叠时旋转展开按钮里的箭头。 */
+.toggle-todo-btn.collapsed .toggle-icon {
+    /* 按给定角度旋转元素。 */
+    transform: rotate(-90deg);
+}
+
+/* 待办内容区域用网格行高和不透明度做自适应过渡，避免固定大高度带来的收起延迟。 */
+.todo-panel-content {
+    /* 用 Grid 网格包裹内容，使行高能在 0fr 与 1fr 之间平滑过渡。 */
+    display: grid;
+    /* 展开时占满内容所需高度。 */
+    grid-template-rows: 1fr;
+    /* 让整个元素完全不透明。 */
+    opacity: 1;
+    /* 指定哪些属性改变时需要过渡，以及时间和缓动方式。 */
+    transition: grid-template-rows 0.32s ease, opacity 0.24s ease;
+}
+
+/* 带 collapsed 类时收起待办面板内容。 */
+.todo-panel-content.collapsed {
+    /* 把网格行高压到 0fr，配合内部容器裁剪收起面板。 */
+    grid-template-rows: 0fr;
+    /* 让整个元素完全透明。 */
+    opacity: 0;
+}
+
+/* 待办内容内层包装，负责裁掉收起时溢出的部分。 */
+.todo-panel-inner {
+    /* 允许网格行压到零高度。 */
+    min-height: 0;
+    /* 裁掉超出边界的部分。 */
+    overflow: hidden;
+    /* 展开时在顶部留出与标题栏的间距。 */
+    padding-top: 26px;
+    /* 与展开高度同步过渡顶部内边距。 */
+    transition: padding-top 0.32s ease;
+}
+
+/* 折叠时移除顶部内边距，让高度完全归零。 */
+.todo-panel-content.collapsed .todo-panel-inner {
+    padding-top: 0;
+}
+
+/* 添加任务的表单区域。 */
+.input-section {
+    /* 设置元素边框外侧的留白。 */
+    margin: 0 0 20px;
+}
+
+/* 筛选与排序控件左右分列。 */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-bottom: 16px;
+}
+
+/* 用 Flex 排列待办筛选按钮。 */
+.filter-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* 排序切换按钮，外观与筛选按钮呼应。 */
+.sort-btn {
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.sort-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary-dark);
+}
+
+.sort-btn.active {
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 14%, var(--surface));
+    color: var(--primary-dark);
+}
+
+/* 筛选和清空按钮共用的外观。 */
+.filter-btn,
+.clear-btn {
+    /* 设置边框的宽度、线型和颜色。 */
+    border: 1px solid var(--line);
+    /* 从 CSS 变量读取背景色，切换主题时颜色会跟着变。 */
+    background: var(--surface);
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
+    color: var(--muted);
+    /* 鼠标移入时显示手形指针，提示这里可点击。 */
+    cursor: pointer;
+    /* 指定哪些属性改变时需要过渡，以及时间和缓动方式。 */
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+/* 单独设置筛选按钮的颜色和边框。 */
+.filter-btn {
+    /* 按简写顺序给内容四周留白，两个值时分别管上下和左右。 */
+    padding: 8px 13px;
+    /* 设置很大的圆角，让短而宽的控件呈胶囊形。 */
+    border-radius: 999px;
+    /* 以根元素字号为基准，用 rem 设置文字大小。 */
+    font-size: 0.86rem;
+}
+
+/* 鼠标悬停时高亮筛选按钮。 */
+.filter-btn:hover {
+    /* 单独设置边框颜色。 */
+    border-color: var(--primary);
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
+    color: var(--primary-dark);
+    /* 在垂直方向移动，负值向上。 */
+    transform: translateY(-1px);
+}
+
+/* active 类标出当前选中的筛选条件。 */
+.filter-btn.active {
+    /* 单独设置边框颜色。 */
+    border-color: var(--primary);
+    /* 从 CSS 变量读取背景色，切换主题时颜色会跟着变。 */
+    background: var(--primary);
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
+    color: var(--on-primary);
+}
+
+/* 用一行排列任务统计和清空按钮。 */
+.stats-section {
+    /* 用 Flex 布局排列子元素。 */
+    display: flex;
+    /* 让子项沿交叉轴对齐到中间。 */
+    align-items: center;
+    /* 两端子项靠边摆放，在子项之间均分剩余空间。 */
+    justify-content: space-between;
+    /* 设置相邻子项之间的间距。 */
+    gap: 12px;
+    /* 保证元素至少达到这个高度。 */
+    min-height: 42px;
+    /* 给元素顶边加一条边框，用作分隔线。 */
+    border-top: 1px solid var(--line);
+    /* 给元素底边加一条边框。 */
+    border-bottom: 1px solid var(--line);
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
+    color: var(--muted);
+    /* 以根元素字号为基准，用 rem 设置文字大小。 */
     font-size: 0.84rem;
 }
 
-.clear-btn { padding: 6px 10px; border-radius: 8px; color: var(--danger); font-size: 0.8rem; }
-.clear-btn:hover { background: var(--danger-soft); }
+/* 清空按钮使用警示色。 */
+.clear-btn {
+    /* 按简写顺序给内容四周留白，两个值时分别管上下和左右。 */
+    padding: 6px 10px;
+    /* 设置边框和背景的圆角半径。 */
+    border-radius: 8px;
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
+    color: var(--danger);
+    /* 以根元素字号为基准，用 rem 设置文字大小。 */
+    font-size: 0.8rem;
+}
 
-.todo-list { display: grid; gap: 9px; margin: 16px 0 0; padding: 0; list-style: none; }
+/* 鼠标悬停时为清空按钮加淡色背景。 */
+.clear-btn:hover {
+    /* 从 CSS 变量读取背景色，切换主题时颜色会跟着变。 */
+    background: var(--danger-soft);
+}
 
+/* 用网格排列待办条目并去掉项目符号。 */
+.todo-list {
+    /* 用 Grid 网格排列子元素。 */
+    display: grid;
+    /* 设置相邻子项之间的间距。 */
+    gap: 9px;
+    /* 设置元素边框外侧的留白。 */
+    margin: 16px 0 0;
+    /* 清除元素的内边距。 */
+    padding: 0;
+    /* 去掉列表项默认的项目符号。 */
+    list-style: none;
+}
+
+/* 每一项待办的卡片布局。 */
 .todo-item {
+    /* 用 Flex 布局排列子元素。 */
     display: flex;
+    /* 让子项沿交叉轴对齐到中间。 */
     align-items: center;
+    /* 设置相邻子项之间的间距。 */
     gap: 11px;
+    /* 允许元素缩得比内部文本更窄，给换行留出空间。 */
     min-width: 0;
+    /* 按简写顺序给内容四周留白，两个值时分别管上下和左右。 */
     padding: 13px 12px;
+    /* 设置边框的宽度、线型和颜色。 */
     border: 1px solid transparent;
+    /* 设置边框和背景的圆角半径。 */
     border-radius: 14px;
+    /* 从 CSS 变量读取背景色，切换主题时颜色会跟着变。 */
     background: var(--surface-soft);
+    /* 指定哪些属性改变时需要过渡，以及时间和缓动方式。 */
     transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    /* 指定动画名称、时长、缓动方式，以及可选的延迟和填充方式。 */
     animation: fade-in 0.25s ease-out both;
 }
 
-.todo-item:hover { border-color: var(--line); background: var(--surface); transform: translateX(3px); }
-.todo-item.completed { opacity: 0.62; }
-
-.todo-checkbox {
-    display: grid;
-    width: 23px;
-    height: 23px;
-    flex: 0 0 23px;
-    place-items: center;
-    padding: 0;
-    border: 2px solid var(--muted);
-    border-radius: 7px;
+/* 鼠标移入待办时高亮整行。 */
+.todo-item:hover {
+    /* 单独设置边框颜色。 */
+    border-color: var(--line);
+    /* 从 CSS 变量读取背景色，切换主题时颜色会跟着变。 */
     background: var(--surface);
+    /* 在水平方向移动，正值向右。 */
+    transform: translateX(3px);
+}
+
+/* 已完成的任务行整体淡化。 */
+.todo-item.completed {
+    /* 设置整个元素的不透明度，子元素也会一起变淡。 */
+    opacity: 0.62;
+}
+
+/* 把待办的完成按钮画成圆形。 */
+.todo-checkbox {
+    /* 用 Grid 网格排列子元素。 */
+    display: grid;
+    /* 设置元素宽度。 */
+    width: 23px;
+    /* 设置元素高度。 */
+    height: 23px;
+    /* 让子项保持初始尺寸，不参与放大或缩小。 */
+    flex: 0 0 23px;
+    /* 让网格子项横竖都居中。 */
+    place-items: center;
+    /* 清除元素的内边距。 */
+    padding: 0;
+    /* 设置边框的宽度、线型和颜色。 */
+    border: 2px solid var(--muted);
+    /* 设置边框和背景的圆角半径。 */
+    border-radius: 7px;
+    /* 从 CSS 变量读取背景色，切换主题时颜色会跟着变。 */
+    background: var(--surface);
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
     color: #fff;
+    /* 鼠标移入时显示手形指针，提示这里可点击。 */
     cursor: pointer;
+    /* 以根元素字号为基准，用 rem 设置文字大小。 */
     font-size: 0.88rem;
+    /* 设置字重，数值越大通常越粗。 */
     font-weight: 900;
+    /* 指定哪些属性改变时需要过渡，以及时间和缓动方式。 */
     transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 
-.todo-checkbox:hover { border-color: var(--primary); transform: scale(1.06); }
-.todo-checkbox.checked { border-color: var(--success); background: var(--success); }
+/* 鼠标悬停时略微放大完成按钮。 */
+.todo-checkbox:hover {
+    /* 单独设置边框颜色。 */
+    border-color: var(--primary);
+    /* 按给定倍数缩放元素。 */
+    transform: scale(1.06);
+}
 
-.priority-badge { flex: 0 0 auto; padding: 4px 8px; border-radius: 7px; font-size: 0.72rem; font-weight: 800; }
-.priority-high { background: #ffe3e7; color: #bd3f54; }
-.priority-medium { background: #fff0d9; color: #a25c18; }
-.priority-low { background: #dcf7ea; color: #197d59; }
+/* 已完成状态使用成功色。 */
+.todo-checkbox.checked {
+    /* 单独设置边框颜色。 */
+    border-color: var(--success);
+    /* 从 CSS 变量读取背景色，切换主题时颜色会跟着变。 */
+    background: var(--success);
+}
 
-.todo-item-content { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 4px; }
-.todo-text { overflow-wrap: anywhere; color: var(--ink); font-size: 0.96rem; }
-.completed .todo-text { text-decoration: line-through; }
-.todo-time { color: var(--muted); font-size: 0.73rem; }
+/* 任务优先级标签的公共外观（支持点击循环切换优先级）。 */
+.priority-badge {
+    flex: 0 0 auto;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 7px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.16s ease, filter 0.16s ease;
+}
 
-.delete-btn {
+.priority-badge:hover {
+    transform: scale(1.06);
+    filter: brightness(0.96);
+}
+
+/* 高优先级的背景和文字颜色。 */
+.priority-high {
+    /* 使用当前主题的优先级配色变量。 */
+    background: var(--priority-high-bg);
+    color: var(--priority-high-ink);
+}
+
+/* 中优先级的背景和文字颜色。 */
+.priority-medium {
+    /* 使用当前主题的优先级配色变量。 */
+    background: var(--priority-medium-bg);
+    color: var(--priority-medium-ink);
+}
+
+/* 低优先级的背景和文字颜色。 */
+.priority-low {
+    /* 使用当前主题的优先级配色变量。 */
+    background: var(--priority-low-bg);
+    color: var(--priority-low-ink);
+}
+
+/* 任务内容和时间在同一列上下排列。 */
+.todo-item-content {
+    /* 用 Flex 布局排列子元素。 */
+    display: flex;
+    /* 允许元素缩得比内部文本更窄，给换行留出空间。 */
+    min-width: 0;
+    /* 让这个子项伸展以占据剩余空间。 */
+    flex: 1;
+    /* 让 Flex 子项从上到下排列。 */
+    flex-direction: column;
+    /* 设置相邻子项之间的间距。 */
+    gap: 4px;
+}
+
+/* 遇到很长的任务正文时允许折行，双击可进入行内编辑。 */
+.todo-text {
+    overflow-wrap: anywhere;
+    color: var(--ink);
+    font-size: 0.96rem;
+    cursor: text;
+}
+
+/* 行内编辑容器：支持同时编辑任务文字与截止时间。 */
+.todo-edit-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* 行内编辑任务内容输入框。 */
+.todo-edit-input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.94rem;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+.todo-edit-input:focus {
+    outline: 0;
+}
+
+.todo-edit-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.todo-edit-due {
+    padding: 5px 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+}
+
+.todo-edit-due:focus {
+    border-color: var(--primary);
+}
+
+.todo-edit-btn {
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.todo-edit-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary-dark);
+}
+
+.todo-edit-save {
+    border-color: transparent;
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.todo-edit-save:hover {
+    color: var(--on-primary);
+    filter: brightness(1.06);
+}
+
+/* 已完成的任务正文加删除线。 */
+.completed .todo-text {
+    text-decoration: line-through;
+}
+
+/* 任务创建时间与截止时间同行展示。 */
+.todo-meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+}
+
+/* 任务时间使用较小的次要文字。 */
+.todo-time {
+    color: var(--muted);
+    font-size: 0.73rem;
+}
+
+/* 截止时间状态徽章（常规 / 临期 / 已逾期 / 已完成）。 */
+.todo-due {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.todo-due.due-normal {
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    color: var(--primary-dark);
+}
+
+.todo-due.due-soon {
+    background: var(--priority-medium-bg);
+    color: var(--priority-medium-ink);
+}
+
+.todo-due.due-overdue {
+    background: var(--priority-high-bg);
+    color: var(--priority-high-ink);
+}
+
+.todo-due.due-done {
+    background: var(--surface);
+    color: var(--muted);
+}
+
+/* 任务右侧的编辑与删除操作组。 */
+.todo-row-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    flex: 0 0 auto;
+}
+
+/* 任务右侧操作按钮的公共外观。 */
+.row-action-btn {
     width: 30px;
     height: 30px;
     flex: 0 0 30px;
@@ -406,23 +1497,88 @@ kbd {
     background: transparent;
     color: var(--muted);
     cursor: pointer;
-    font-size: 1.35rem;
     line-height: 1;
     opacity: 0.25;
     transition: color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
 }
 
-.todo-item:hover .delete-btn, .delete-btn:focus-visible { opacity: 1; }
-.delete-btn:hover { background: var(--danger-soft); color: var(--danger); }
+.edit-btn {
+    font-size: 0.95rem;
+}
 
-.empty-state { padding: 35px 20px 20px; color: var(--muted); text-align: center; }
-.empty-icon { margin-bottom: 10px; color: var(--primary); font-size: 2.2rem; }
-.empty-state p { margin: 0 0 6px; font-size: 1rem; }
-.empty-subtitle { opacity: 0.75; font-size: 0.86rem !important; }
+.delete-btn {
+    font-size: 1.35rem;
+}
 
-/* 页脚用 Flex 布局排列入口，.footer-link 定义共用外观。 */
-.footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 18px; animation: rise-in 0.55s 0.16s ease-out both; }
+/* 悬停任务或键盘聚焦操作按钮时清晰显示。 */
+.todo-item:hover .row-action-btn,
+.row-action-btn:focus-visible {
+    opacity: 1;
+}
 
+.edit-btn:hover {
+    background: var(--surface-soft);
+    color: var(--primary-dark);
+}
+
+/* 鼠标指向删除按钮时显示警示配色。 */
+.delete-btn:hover {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+/* 没有可显示任务时的提示区域。 */
+.empty-state {
+    /* 按简写顺序给内容四周留白，两个值时分别管上下和左右。 */
+    padding: 35px 20px 20px;
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
+    color: var(--muted);
+    /* 设置文字和其他行内内容的对齐方式。 */
+    text-align: center;
+}
+
+/* 空列表提示上方的装饰图标。 */
+.empty-icon {
+    /* 在元素下方留出外边距。 */
+    margin-bottom: 10px;
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
+    color: var(--primary);
+    /* 以根元素字号为基准，用 rem 设置文字大小。 */
+    font-size: 2.2rem;
+}
+
+/* 空列表提示文字的基本样式。 */
+.empty-state p {
+    /* 设置元素边框外侧的留白。 */
+    margin: 0 0 6px;
+    /* 以根元素字号为基准，用 rem 设置文字大小。 */
+    font-size: 1rem;
+}
+
+/* 空列表次级提示的字号和不透明度。 */
+.empty-subtitle {
+    /* 设置整个元素的不透明度，子元素也会一起变淡。 */
+    opacity: 0.75;
+    /* 以根元素字号为基准，用 rem 设置文字大小。 */
+    font-size: 0.86rem !important;
+}
+
+/* 常用入口紧随搜索栏下方，居中展开。 */
+.footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    animation: rise-in 0.55s 0.08s ease-out both;
+}
+
+.shortcut-list {
+    display: contents;
+}
+
+/* 匹配所有带 footer-link 类名的快捷入口。 */
 .footer-link {
     display: inline-flex;
     align-items: center;
@@ -430,242 +1586,1202 @@ kbd {
     padding: 9px 13px;
     border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 999px;
+    background: var(--link-bg, var(--primary));
     color: #fff;
     font-size: 0.84rem;
     font-weight: 700;
     text-decoration: none;
-    box-shadow: 0 8px 20px rgba(5, 10, 32, 0.14);
-    transition: transform 0.2s ease, filter 0.2s ease;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(15, 25, 71, 0.14);
+    transition: transform 0.2s ease, filter 0.2s ease, background 0.2s ease;
 }
 
-.footer-link:hover { filter: brightness(1.08); transform: translateY(-2px); }
-.footer-icon { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, 0.92); color: currentColor; font-size: 0.72rem; }
-.bilibili-link { background: #fb7299; }
-.zhihu-link { background: #0084ff; }
-.weibo-link { background: #e6162d; }
-.netease-link { background: #c20c0c; }
-.mdn-link { background: #3f474f; }
-.bilibili-link .footer-icon { color: #c83f69; }
-.zhihu-link .footer-icon { color: #006bd1; }
-.weibo-link .footer-icon { color: #cf1429; }
-.netease-link .footer-icon { color: #b20b0b; }
-.mdn-link .footer-icon { color: #3f474f; }
-
-/* 页面底部的设置区，以及主题和粒子面板共用的外观。 */
-.settings-dock {
-    --picker-inset: clamp(12px, 2.5vw, 26px);
-    position: fixed;
-    z-index: 5;
-    left: calc(var(--picker-inset) + env(safe-area-inset-left));
-    bottom: calc(var(--picker-inset) + env(safe-area-inset-bottom));
-    display: flex;
-    align-items: flex-end;
-    gap: 8px;
+.footer-link:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
 }
 
-.theme-toggle, .theme-panel {
+/* 绘制入口文字旁的圆形图标底。 */
+.footer-icon {
+    display: grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--link-icon-ink, var(--primary-dark));
+    font-size: 0.72rem;
+}
+
+/* 页脚管理入口按钮采用柔和毛玻璃外观，不喧宾夺主。 */
+.footer-manage-btn {
+    border-color: var(--line);
+    background: var(--card);
+    color: var(--ink);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+.footer-manage-btn:hover {
+    filter: none;
+    background: var(--surface);
+}
+
+.footer-manage-btn .footer-icon {
+    background: var(--surface-soft);
+    color: var(--primary-dark);
+    font-weight: 800;
+}
+
+/* 常用入口自定义管理弹窗。 */
+.shortcut-dialog {
+    width: min(560px, calc(100vw - 28px));
+    max-height: min(86dvh, 720px);
+    padding: 22px;
     border: 1px solid var(--line);
+    border-radius: 24px;
     background: var(--card);
     color: var(--ink);
     box-shadow: var(--shadow);
-}
-
-.theme-toggle {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    gap: 9px;
-    padding: 0 14px;
-    border-radius: 999px;
-    font-size: 0.86rem;
-    font-weight: 750;
-    cursor: pointer;
-}
-
-.theme-toggle:hover { background: var(--surface-soft); }
-.theme-dot { width: 13px; height: 13px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-end)); }
-.theme-chevron { width: 7px; height: 7px; margin: 3px 1px 0; border: solid var(--muted); border-width: 1.5px 0 0 1.5px; transform: rotate(45deg); }
-.theme-toggle[aria-expanded="true"] .theme-chevron { transform: rotate(225deg); margin-top: -3px; }
-
-.theme-panel {
-    position: absolute;
-    bottom: calc(100% + 10px);
-    left: 0;
-    width: min(308px, calc(100vw - var(--picker-inset) * 2 - env(safe-area-inset-left) - env(safe-area-inset-right)));
-    max-height: calc(100dvh - 54px - var(--picker-inset) * 2 - env(safe-area-inset-bottom) - env(safe-area-inset-top));
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
     overflow-y: auto;
-    padding: 16px;
-    border-radius: 20px;
 }
 
-.theme-panel h2 { margin: 0 0 4px; font-size: 1rem; }
-.theme-panel p { margin: 0 0 12px; color: var(--muted); font-size: 0.8rem; }
-.theme-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.shortcut-dialog::backdrop {
+    background: rgba(8, 12, 26, 0.48);
+    backdrop-filter: blur(5px);
+}
 
-.theme-option {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) 1em;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    padding: 6px 8px;
+.dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.dialog-header h2 {
+    margin: 0 0 4px;
+    font-size: 1.2rem;
+}
+
+.dialog-header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.84rem;
+}
+
+.dialog-close-btn {
+    width: 34px;
+    height: 34px;
     border: 1px solid var(--line);
-    border-radius: 11px;
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+    flex: 0 0 34px;
+}
+
+.dialog-close-btn:hover {
+    color: var(--ink);
+    background: var(--surface-soft);
+}
+
+.shortcut-form {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface-soft);
+}
+
+.shortcut-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.8rem;
+    font-weight: 650;
+    color: var(--muted);
+}
+
+.form-field-wide {
+    grid-column: 1 / -1;
+}
+
+.form-field input[type="text"] {
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
     background: var(--surface);
     color: var(--ink);
-    font-size: 0.8rem;
-    text-align: left;
-    cursor: pointer;
+    font-size: 0.88rem;
 }
 
-.theme-option-monet { grid-column: 1 / -1; }
-.theme-option:hover, .theme-option[aria-pressed="true"], .theme-option[aria-expanded="true"], [data-theme="monet"] .theme-option-monet { border-color: var(--primary); background: var(--surface-soft); }
-.theme-option[aria-pressed="true"]::after, [data-theme="monet"] .theme-option-monet::after { content: ''; width: 9px; height: 5px; border: solid var(--primary-dark); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
-.theme-swatch {
-    width: 24px;
-    height: 17px;
-    border: 1px solid var(--muted);
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--bg-deep) 33%, var(--bg-end) 33% 66%, var(--primary) 66%);
+.form-field input[type="text"]:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
+    outline: 0;
 }
-.theme-swatch[data-palette="monet"] { background: linear-gradient(90deg, var(--bg-deep) 33%, var(--seed) 33% 66%, var(--primary) 66%); }
 
-/* 莫奈取色的按钮、颜色输入框和状态提示。 */
-.monet-controls { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
-.monet-controls p { margin: 0 0 8px; }
-.monet-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.monet-actions button, .monet-color-label, .monet-use {
-    min-height: 36px;
-    padding: 4px 7px;
+.color-field-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.color-field-row input[type="color"] {
+    width: 34px;
+    height: 34px;
+    padding: 0;
     border: 1px solid var(--line);
     border-radius: 8px;
     background: var(--surface);
-    color: var(--ink);
-    font: inherit;
-    font-size: 0.76rem;
     cursor: pointer;
 }
-.monet-actions button:hover, .monet-use:hover { border-color: var(--primary); }
-.monet-color-label { display: inline-flex; align-items: center; gap: 3px; }
-.monet-color-label input { width: 22px; height: 25px; padding: 0; border: 0; background: transparent; cursor: pointer; }
-.monet-controls #monetStatus, .monet-use { margin: 8px 0 0; }
+
+.preset-colors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.preset-colors button {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    border-radius: 50%;
+    background: var(--swatch);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    transition: transform 0.15s ease;
+}
+
+.preset-colors button:hover {
+    transform: scale(1.14);
+}
+
+.shortcut-form-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.shortcut-save-btn {
+    min-height: 38px;
+    padding: 0 16px;
+    font-size: 0.86rem;
+}
+
+.secondary-btn {
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.84rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.secondary-btn:hover {
+    background: var(--card);
+}
+
+.dialog-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 18px 0 10px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.text-danger-btn {
+    border: 0;
+    background: transparent;
+    color: var(--danger);
+    font-size: 0.8rem;
+    font-weight: 650;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 6px;
+}
+
+.text-danger-btn:hover {
+    background: var(--danger-soft);
+}
+
+.shortcut-manage-list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.shortcut-manage-empty {
+    padding: 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.86rem;
+}
+
+.shortcut-manage-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    transition: border-color 0.18s ease, opacity 0.18s ease, transform 0.18s ease;
+}
+
+.shortcut-manage-item.is-dragging {
+    opacity: 0.45;
+}
+
+.shortcut-manage-item.is-drag-over {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+.drag-handle {
+    color: var(--muted);
+    cursor: grab;
+    font-size: 0.95rem;
+    letter-spacing: -0.15em;
+    user-select: none;
+    padding: 0 2px;
+}
+
+.shortcut-preview-dot {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 800;
+}
+
+.shortcut-manage-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.shortcut-manage-info strong {
+    font-size: 0.88rem;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.shortcut-manage-info small {
+    font-size: 0.74rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.shortcut-manage-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: 0 0 auto;
+}
+
+.mini-icon-btn {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-size: 0.86rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+.mini-icon-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    color: var(--primary-dark);
+}
+
+.mini-icon-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.mini-danger-btn:hover:not(:disabled) {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+/* 页面底部的设置区，以及主题和粒子面板共用的外观。 */
+.settings-dock {
+    /* 底部设置按钮离窗口边缘的基础距离。 */
+    --picker-inset: clamp(12px, 2.5vw, 26px);
+    /* 相对视口定位，滚动时保持在窗口中的位置。 */
+    position: fixed;
+    /* 设置元素的叠放顺序，值较大的一般显示在前面。 */
+    z-index: 5;
+    /* 设置定位元素左边与定位容器左边的距离。 */
+    left: calc(var(--picker-inset) + env(safe-area-inset-left));
+    /* 设置定位元素底边与定位容器底边的距离。 */
+    bottom: calc(var(--picker-inset) + env(safe-area-inset-bottom));
+    /* 用 Flex 布局排列子元素，窄屏自动换行避免溢出。 */
+    display: flex;
+    flex-wrap: wrap;
+    max-width: calc(100vw - var(--picker-inset) * 2 - env(safe-area-inset-left) - env(safe-area-inset-right));
+    /* 让子项沿交叉轴对齐到末端。 */
+    align-items: flex-end;
+    /* 设置相邻子项之间的间距。 */
+    gap: 8px;
+}
+
+/* 主题按钮和设置面板共用的外观。 */
+.theme-toggle,
+.theme-panel {
+    /* 设置边框的宽度、线型和颜色。 */
+    border: 1px solid var(--line);
+    /* 从 CSS 变量读取背景色，切换主题时颜色会跟着变。 */
+    background: var(--card);
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
+    color: var(--ink);
+    /* 设置阴影的水平偏移、垂直偏移、模糊程度和颜色。 */
+    box-shadow: var(--shadow);
+    /* 配合半透明卡片背景，让底部控件同样具备毛玻璃效果。 */
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+}
+
+/* 底部设置按钮的布局。 */
+.theme-toggle {
+    /* 用 Flex 布局内部子项，这种盒子在普通文档流中可同行排列。 */
+    display: inline-flex;
+    /* 让子项沿交叉轴对齐到中间。 */
+    align-items: center;
+    /* 保证元素至少达到这个高度。 */
+    min-height: 44px;
+    /* 设置相邻子项之间的间距。 */
+    gap: 9px;
+    /* 按简写顺序给内容四周留白，两个值时分别管上下和左右。 */
+    padding: 0 14px;
+    /* 设置很大的圆角，让短而宽的控件呈胶囊形。 */
+    border-radius: 999px;
+    /* 以根元素字号为基准，用 rem 设置文字大小。 */
+    font-size: 0.86rem;
+    /* 设置字重，数值越大通常越粗。 */
+    font-weight: 750;
+    /* 鼠标移入时显示手形指针，提示这里可点击。 */
+    cursor: pointer;
+}
+
+/* 鼠标悬停时更换底部设置按钮背景。 */
+.theme-toggle:hover {
+    /* 从 CSS 变量读取背景色，切换主题时颜色会跟着变。 */
+    background: var(--surface-soft);
+}
+
+/* 主题按钮左侧的圆形配色指示。 */
+.theme-dot {
+    /* 设置元素宽度。 */
+    width: 13px;
+    /* 设置元素高度。 */
+    height: 13px;
+    /* 把圆角设为尺寸的一半，正方形会显示成圆。 */
+    border-radius: 50%;
+    /* 用线性渐变让颜色沿指定方向过渡。 */
+    background: linear-gradient(135deg, var(--primary), var(--primary-end));
+}
+
+/* 用边框和旋转绘制设置按钮的箭头。 */
+.theme-chevron {
+    /* 设置元素宽度。 */
+    width: 7px;
+    /* 设置元素高度。 */
+    height: 7px;
+    /* 设置元素边框外侧的留白。 */
+    margin: 3px 1px 0;
+    /* 设置边框的宽度、线型和颜色。 */
+    border: solid var(--muted);
+    /* 按上、右、下、左的顺序设置边框宽度。 */
+    border-width: 1.5px 0 0 1.5px;
+    /* 按给定角度旋转元素。 */
+    transform: rotate(45deg);
+}
+
+/* 设置面板展开后改变箭头方向。 */
+.theme-toggle[aria-expanded="true"] .theme-chevron {
+    /* 按给定角度旋转元素。 */
+    transform: rotate(225deg);
+    /* 设置元素上方的外边距。 */
+    margin-top: -3px;
+}
+
+/* 把设置面板定位在按钮上方，并限制它的尺寸。 */
+.theme-panel {
+    /* 脱离普通文档流，通常相对最近的已定位祖先摆放。 */
+    position: absolute;
+    /* 设置定位元素底边与定位容器底边的距离。 */
+    bottom: calc(100% + 10px);
+    /* 设置定位元素左边与定位容器左边的距离。 */
+    left: 0;
+    /* 在括号里的候选宽度中取较小的值。 */
+    width: min(308px, calc(100vw - var(--picker-inset) * 2 - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    /* 根据动态视口高度计算上限，并扣掉按钮和屏幕安全区域。 */
+    max-height: calc(100dvh - 54px - var(--picker-inset) * 2 - env(safe-area-inset-bottom) - env(safe-area-inset-top));
+    /* 内容超过可用高度时允许纵向滚动。 */
+    overflow-y: auto;
+    /* 设置内容到边框之间的留白。 */
+    padding: 16px;
+    /* 设置边框和背景的圆角半径。 */
+    border-radius: 20px;
+}
+
+/* 设置面板的标题。 */
+.theme-panel h2 {
+    /* 设置元素边框外侧的留白。 */
+    margin: 0 0 4px;
+    /* 以根元素字号为基准，用 rem 设置文字大小。 */
+    font-size: 1rem;
+}
+
+/* 设置面板里的说明文字。 */
+.theme-panel p {
+    /* 设置元素边框外侧的留白。 */
+    margin: 0 0 12px;
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
+    color: var(--muted);
+    /* 以根元素字号为基准，用 rem 设置文字大小。 */
+    font-size: 0.8rem;
+}
+
+/* 把预设主题排成两列。 */
+.theme-options {
+    /* 用 Grid 网格排列子元素。 */
+    display: grid;
+    /* 创建两列等宽的网格。 */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* 设置相邻子项之间的间距。 */
+    gap: 8px;
+}
+
+/* 布局主题选项的色样、名称和选中标记。 */
+.theme-option {
+    /* 用 Grid 网格排列子元素。 */
+    display: grid;
+    /* 左列放色块，中间放文字，右列留出选中标记的位置。 */
+    grid-template-columns: auto minmax(0, 1fr) 1em;
+    /* 让子项沿交叉轴对齐到中间。 */
+    align-items: center;
+    /* 设置相邻子项之间的间距。 */
+    gap: 6px;
+    /* 保证元素至少达到这个高度。 */
+    min-height: 44px;
+    /* 按简写顺序给内容四周留白，两个值时分别管上下和左右。 */
+    padding: 6px 8px;
+    /* 设置边框的宽度、线型和颜色。 */
+    border: 1px solid var(--line);
+    /* 设置边框和背景的圆角半径。 */
+    border-radius: 11px;
+    /* 从 CSS 变量读取背景色，切换主题时颜色会跟着变。 */
+    background: var(--surface);
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
+    color: var(--ink);
+    /* 以根元素字号为基准，用 rem 设置文字大小。 */
+    font-size: 0.8rem;
+    /* 设置文字和其他行内内容的对齐方式。 */
+    text-align: left;
+    /* 鼠标移入时显示手形指针，提示这里可点击。 */
+    cursor: pointer;
+}
+
+/* 莫奈选项横跨主题列表的两列。 */
+.theme-option-monet {
+    /* 从第一条列线跨到最后一条列线，占满整行。 */
+    grid-column: 1 / -1;
+}
+
+/* 悬停、选中或展开时高亮主题选项。 */
+.theme-option:hover,
+.theme-option[aria-pressed="true"],
+.theme-option[aria-expanded="true"],
+[data-theme="monet"] .theme-option-monet {
+    /* 单独设置边框颜色。 */
+    border-color: var(--primary);
+    /* 从 CSS 变量读取背景色，切换主题时颜色会跟着变。 */
+    background: var(--surface-soft);
+}
+
+/* 用伪元素的边框做出表示选中的对勾。 */
+.theme-option[aria-pressed="true"]::after,
+[data-theme="monet"] .theme-option-monet::after {
+    /* 生成空的伪元素，配合尺寸、背景或边框绘制装饰。 */
+    content: '';
+    /* 设置元素宽度。 */
+    width: 9px;
+    /* 设置元素高度。 */
+    height: 5px;
+    /* 设置边框的宽度、线型和颜色。 */
+    border: solid var(--primary-dark);
+    /* 按上、右、下、左的顺序设置边框宽度。 */
+    border-width: 0 0 2px 2px;
+    /* 按给定角度旋转元素。 */
+    transform: rotate(-45deg);
+}
+
+/* 用主题变量绘制各预设的颜色小样。 */
+.theme-swatch {
+    /* 设置元素宽度。 */
+    width: 24px;
+    /* 设置元素高度。 */
+    height: 17px;
+    /* 设置边框的宽度、线型和颜色。 */
+    border: 1px solid var(--muted);
+    /* 设置很大的圆角，让短而宽的控件呈胶囊形。 */
+    border-radius: 999px;
+    /* 把相邻颜色的交界放在同一位置，画出三段并排色块。 */
+    background: linear-gradient(90deg, var(--bg-deep) 33%, var(--bg-end) 33% 66%, var(--primary) 66%);
+}
+
+/* 莫奈色样额外展示取到的基础色。 */
+.theme-swatch[data-palette="monet"] {
+    /* 把相邻颜色的交界放在同一位置，画出三段并排色块。 */
+    background: linear-gradient(90deg, var(--bg-deep) 33%, var(--seed) 33% 66%, var(--primary) 66%);
+}
+
+/* 莫奈取色的按钮、颜色输入框和状态提示。 */
+.monet-controls {
+    /* 设置元素上方的外边距。 */
+    margin-top: 12px;
+    /* 设置元素顶部的内边距。 */
+    padding-top: 12px;
+    /* 给元素顶边加一条边框，用作分隔线。 */
+    border-top: 1px solid var(--line);
+}
+
+/* 调节莫奈区域说明文字的外边距。 */
+.monet-controls p {
+    /* 设置元素边框外侧的留白。 */
+    margin: 0 0 8px;
+}
+
+/* 把莫奈取色的操作按钮排成可换行的一组。 */
+.monet-actions {
+    /* 用 Flex 布局排列子元素。 */
+    display: flex;
+    /* 一行空间不足时让后面的子项换到下一行。 */
+    flex-wrap: wrap;
+    /* 设置相邻子项之间的间距。 */
+    gap: 6px;
+}
+
+/* 统一莫奈取色按钮和手选颜色控件的外观。 */
+.monet-actions button,
+.monet-color-label,
+.monet-use {
+    /* 保证元素至少达到这个高度。 */
+    min-height: 36px;
+    /* 按简写顺序给内容四周留白，两个值时分别管上下和左右。 */
+    padding: 4px 7px;
+    /* 设置边框的宽度、线型和颜色。 */
+    border: 1px solid var(--line);
+    /* 设置边框和背景的圆角半径。 */
+    border-radius: 8px;
+    /* 从 CSS 变量读取背景色，切换主题时颜色会跟着变。 */
+    background: var(--surface);
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
+    color: var(--ink);
+    /* 继承父元素的字体、字号等文字设置。 */
+    font: inherit;
+    /* 以根元素字号为基准，用 rem 设置文字大小。 */
+    font-size: 0.76rem;
+    /* 鼠标移入时显示手形指针，提示这里可点击。 */
+    cursor: pointer;
+}
+
+/* 鼠标指向取色操作时高亮边框。 */
+.monet-actions button:hover,
+.monet-use:hover {
+    /* 单独设置边框颜色。 */
+    border-color: var(--primary);
+}
+
+/* 把手选颜色的文字和色块排在一起。 */
+.monet-color-label {
+    /* 用 Flex 布局内部子项，这种盒子在普通文档流中可同行排列。 */
+    display: inline-flex;
+    /* 让子项沿交叉轴对齐到中间。 */
+    align-items: center;
+    /* 设置相邻子项之间的间距。 */
+    gap: 3px;
+}
+
+/* 设置原生颜色输入框的尺寸和外观。 */
+.monet-color-label input {
+    /* 设置元素宽度。 */
+    width: 22px;
+    /* 设置元素高度。 */
+    height: 25px;
+    /* 清除元素的内边距。 */
+    padding: 0;
+    /* 移除这个元素的边框。 */
+    border: 0;
+    /* 让背景透明，露出下方内容。 */
+    background: transparent;
+    /* 鼠标移入时显示手形指针，提示这里可点击。 */
+    cursor: pointer;
+}
+
+/* 给取色状态和重新应用按钮加上间隔。 */
+.monet-controls #monetStatus,
+.monet-use {
+    /* 设置元素边框外侧的留白。 */
+    margin: 8px 0 0;
+}
 
 /* 粒子设置的图标、滑块、读数和开关。 */
-.particle-icon { color: var(--primary-dark); flex: none; }
-.particle-field {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 4px 10px;
-    align-items: center;
-    margin-top: 10px;
-    font-size: 0.85rem;
-    font-weight: 650;
-}
-.particle-field output { color: var(--primary-dark); font-variant-numeric: tabular-nums; }
-.particle-field input[type="range"] {
-    grid-column: 1 / -1;
-    width: 100%;
-    min-height: 28px;
-    margin: 0;
-    accent-color: var(--primary);
-    cursor: pointer;
-}
-.particle-field small { grid-column: 1 / -1; }
-.particle-field small, .particle-attraction small { color: var(--muted); font-size: 0.76rem; font-weight: 400; }
-.particle-attraction {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid var(--line);
-    font-size: 0.85rem;
-    font-weight: 650;
-    cursor: pointer;
-}
-.particle-attraction small { display: block; margin-top: 4px; }
-.particle-attraction input {
-    appearance: none;
-    display: flex;
-    flex: 0 0 42px;
-    align-items: center;
-    width: 42px;
-    height: 24px;
-    margin: 0;
-    padding: 2px;
-    border: 1px solid var(--muted);
-    border-radius: 999px;
-    background: var(--surface-soft);
-    color: var(--muted);
-    cursor: pointer;
-}
-.particle-attraction input::before { content: ''; width: 16px; height: 16px; border-radius: 50%; background: currentColor; }
-.particle-attraction input:checked { justify-content: flex-end; border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
-@media (forced-colors: active) {
-    .particle-attraction input { appearance: auto; flex: 0 0 auto; width: auto; height: auto; }
-    .particle-attraction input::before { content: none; }
+.particle-icon {
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
+    color: var(--primary-dark);
+    /* 保留子项自身尺寸，禁止放大或缩小。 */
+    flex: none;
 }
 
-/* 添加任务等操作完成后，右上角临时出现的提示。 */
-.notification {
+/* 用网格排列粒子设置的标签、读数和滑块。 */
+.particle-field {
+    /* 用 Grid 网格排列子元素。 */
+    display: grid;
+    /* 左列用余下的宽度，右列按内容宽度排列。 */
+    grid-template-columns: 1fr auto;
+    /* 设置相邻子项之间的间距。 */
+    gap: 4px 10px;
+    /* 让子项沿交叉轴对齐到中间。 */
+    align-items: center;
+    /* 设置元素上方的外边距。 */
+    margin-top: 10px;
+    /* 以根元素字号为基准，用 rem 设置文字大小。 */
+    font-size: 0.85rem;
+    /* 设置字重，数值越大通常越粗。 */
+    font-weight: 650;
+}
+
+/* 让粒子滑块的实时读数更清楚。 */
+.particle-field output {
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
+    color: var(--primary-dark);
+    /* 让数字等宽，读数变化时位置更稳定。 */
+    font-variant-numeric: tabular-nums;
+}
+
+/* 把范围滑块铺满整行。 */
+.particle-field input[type="range"] {
+    /* 从第一条列线跨到最后一条列线，占满整行。 */
+    grid-column: 1 / -1;
+    /* 让宽度占满容器的可用空间。 */
+    width: 100%;
+    /* 保证元素至少达到这个高度。 */
+    min-height: 28px;
+    /* 清除元素的外边距。 */
+    margin: 0;
+    /* 给浏览器原生控件设置强调色。 */
+    accent-color: var(--primary);
+    /* 鼠标移入时显示手形指针，提示这里可点击。 */
+    cursor: pointer;
+}
+
+/* 让动态效果提示横跨两列。 */
+.particle-field small {
+    /* 从第一条列线跨到最后一条列线，占满整行。 */
+    grid-column: 1 / -1;
+}
+
+/* 统一粒子设置的次要说明文字。 */
+.particle-field small,
+.particle-attraction small {
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
+    color: var(--muted);
+    /* 以根元素字号为基准，用 rem 设置文字大小。 */
+    font-size: 0.76rem;
+    /* 使用普通字重。 */
+    font-weight: 400;
+}
+
+/* 把鼠标吸附说明和开关放在同一行。 */
+.particle-attraction {
+    /* 用 Flex 布局排列子元素。 */
+    display: flex;
+    /* 两端子项靠边摆放，在子项之间均分剩余空间。 */
+    justify-content: space-between;
+    /* 让子项沿交叉轴对齐到中间。 */
+    align-items: center;
+    /* 设置相邻子项之间的间距。 */
+    gap: 12px;
+    /* 设置元素上方的外边距。 */
+    margin-top: 12px;
+    /* 设置元素顶部的内边距。 */
+    padding-top: 12px;
+    /* 给元素顶边加一条边框，用作分隔线。 */
+    border-top: 1px solid var(--line);
+    /* 以根元素字号为基准，用 rem 设置文字大小。 */
+    font-size: 0.85rem;
+    /* 设置字重，数值越大通常越粗。 */
+    font-weight: 650;
+    /* 鼠标移入时显示手形指针，提示这里可点击。 */
+    cursor: pointer;
+}
+
+/* 让吸附的说明另起一行。 */
+.particle-attraction small {
+    /* 显示为块级盒子，在普通文档流中通常独占一行。 */
+    display: block;
+    /* 设置元素上方的外边距。 */
+    margin-top: 4px;
+}
+
+/* 把复选框设置成自定义滑动开关。 */
+.particle-attraction input {
+    /* 去掉浏览器控件的默认外观，便于自定义样式。 */
+    appearance: none;
+    /* 用 Flex 布局排列子元素。 */
+    display: flex;
+    /* 让子项保持初始尺寸，不参与放大或缩小。 */
+    flex: 0 0 42px;
+    /* 让子项沿交叉轴对齐到中间。 */
+    align-items: center;
+    /* 设置元素宽度。 */
+    width: 42px;
+    /* 设置元素高度。 */
+    height: 24px;
+    /* 清除元素的外边距。 */
+    margin: 0;
+    /* 设置内容到边框之间的留白。 */
+    padding: 2px;
+    /* 设置边框的宽度、线型和颜色。 */
+    border: 1px solid var(--muted);
+    /* 设置很大的圆角，让短而宽的控件呈胶囊形。 */
+    border-radius: 999px;
+    /* 从 CSS 变量读取背景色，切换主题时颜色会跟着变。 */
+    background: var(--surface-soft);
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
+    color: var(--muted);
+    /* 鼠标移入时显示手形指针，提示这里可点击。 */
+    cursor: pointer;
+}
+
+/* 用伪元素画开关内部的小圆点。 */
+.particle-attraction input::before {
+    /* 生成空的伪元素，配合尺寸、背景或边框绘制装饰。 */
+    content: '';
+    /* 设置元素宽度。 */
+    width: 16px;
+    /* 设置元素高度。 */
+    height: 16px;
+    /* 把圆角设为尺寸的一半，正方形会显示成圆。 */
+    border-radius: 50%;
+    /* 使用当前文字颜色作为背景色。 */
+    background: currentColor;
+}
+
+/* 开关选中时把圆点移到右侧，并改变配色。 */
+.particle-attraction input:checked {
+    /* 让子项沿主轴对齐到末端。 */
+    justify-content: flex-end;
+    /* 单独设置边框颜色。 */
+    border-color: var(--primary);
+    /* 从 CSS 变量读取背景色，切换主题时颜色会跟着变。 */
+    background: var(--primary);
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
+    color: var(--on-primary);
+}
+
+/* 系统使用强制颜色模式时，回退到浏览器的原生开关。 */
+@media (forced-colors: active) {
+
+    /* 恢复系统的复选框外观和尺寸。 */
+    .particle-attraction input {
+        /* 恢复由浏览器决定的原生控件外观。 */
+        appearance: auto;
+        /* 让子项保持初始尺寸，不参与放大或缩小。 */
+        flex: 0 0 auto;
+        /* 设置元素宽度。 */
+        width: auto;
+        /* 设置元素高度。 */
+        height: auto;
+    }
+
+    /* 隐藏自定义开关的小圆点。 */
+    .particle-attraction input::before {
+        /* 不生成这个伪元素。 */
+        content: none;
+    }
+}
+
+/* 右上角通知容器，纵向排列多条提示避免重叠。 */
+.notification-stack {
+    /* 相对视口固定在右上角。 */
     position: fixed;
     top: 20px;
     right: 20px;
     z-index: 10;
+    /* 纵向堆叠并靠右对齐。 */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    /* 限制最大宽度，适配小屏。 */
     max-width: min(360px, calc(100vw - 40px));
+    /* 容器本身不遮挡底层点击事件。 */
+    pointer-events: none;
+}
+
+/* 数据备份面板按钮与状态提示。 */
+.backup-actions {
+    display: grid;
+    gap: 8px;
+}
+
+.backup-btn {
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, filter 0.2s ease;
+}
+
+.backup-btn:hover {
+    border-color: var(--primary);
+    background: var(--surface-soft);
+}
+
+.backup-btn-primary {
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--primary), var(--primary-end));
+    color: var(--on-primary);
+}
+
+.backup-btn-primary:hover {
+    background: linear-gradient(135deg, var(--primary), var(--primary-end));
+    filter: brightness(1.06);
+}
+
+.backup-status {
+    margin: 10px 0 0 !important;
+    color: var(--primary-dark) !important;
+    font-weight: 600;
+}
+
+/* 添加任务等操作完成后，右上角临时出现的提示。 */
+.notification {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    /* 恢复提示条本身的指针交互。 */
+    pointer-events: auto;
+    /* 按简写顺序给内容四周留白，两个值时分别管上下和左右。 */
     padding: 12px 16px;
+    /* 设置边框的宽度、线型和颜色。 */
     border: 1px solid rgba(255, 255, 255, 0.3);
+    /* 设置边框和背景的圆角半径。 */
     border-radius: 12px;
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
     color: #fff;
+    /* 设置阴影的水平偏移、垂直偏移、模糊程度和颜色。 */
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    /* 指定动画名称、时长、缓动方式，以及可选的延迟和填充方式。 */
     animation: notification-in 0.25s ease-out both;
 }
 
-.notification-success { background: #20966e; }
-.notification-warning { background: #bc7228; }
-.notification-info { background: var(--primary); color: var(--on-primary); }
-.notification.is-leaving { animation: notification-out 0.22s ease-in both; }
+/* 通知内的撤销等快捷操作按钮。 */
+.notification-action {
+    padding: 4px 10px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: inherit;
+    font-size: 0.78rem;
+    font-weight: 750;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.notification-action:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+/* 成功提示条的颜色。 */
+.notification-success {
+    /* 设置元素的背景。 */
+    background: #20966e;
+}
+
+/* 警告提示条的颜色。 */
+.notification-warning {
+    /* 设置元素的背景。 */
+    background: #bc7228;
+}
+
+/* 普通消息提示条的颜色。 */
+.notification-info {
+    /* 从 CSS 变量读取背景色，切换主题时颜色会跟着变。 */
+    background: var(--primary);
+    /* 设置文字颜色，使用 currentColor 的图标也会跟随。 */
+    color: var(--on-primary);
+}
+
+/* 提示条离开时播放退场动画。 */
+.notification.is-leaving {
+    /* 指定动画名称、时长、缓动方式，以及可选的延迟和填充方式。 */
+    animation: notification-out 0.22s ease-in both;
+}
 
 /* 在视觉上隐藏标签文字，同时保留给屏幕阅读器读取。 */
 .visually-hidden {
+    /* 脱离普通文档流，通常相对最近的已定位祖先摆放。 */
     position: absolute;
+    /* 设置元素宽度。 */
     width: 1px;
+    /* 设置元素高度。 */
     height: 1px;
+    /* 清除元素的内边距。 */
     padding: 0;
+    /* 设置元素边框外侧的留白。 */
     margin: -1px;
+    /* 裁掉超出边界的部分。 */
     overflow: hidden;
+    /* 裁剪绝对定位的元素，只保留指定区域。 */
     clip: rect(0, 0, 0, 0);
+    /* 让这段文字保持在同一行。 */
     white-space: nowrap;
+    /* 移除这个元素的边框。 */
     border: 0;
 }
 
 /* 定义卡片进场和提示消息进出时的动画。 */
-@keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes notification-in { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes notification-out { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(18px); } }
+@keyframes rise-in {
 
-/* 视口宽度不超过 620px 时，把表单改为适合窄屏的两行布局。 */
+    /* 动画开始时的状态。 */
+    from {
+        /* 让整个元素完全透明。 */
+        opacity: 0;
+        /* 在垂直方向移动，负值向上。 */
+        transform: translateY(14px);
+    }
+
+    /* 动画结束时的状态。 */
+    to {
+        /* 让整个元素完全不透明。 */
+        opacity: 1;
+        /* 在垂直方向移动，负值向上。 */
+        transform: translateY(0);
+    }
+}
+
+/* 元素逐渐显示，并从轻微下移过渡到原位。 */
+@keyframes fade-in {
+
+    /* 动画开始时的状态。 */
+    from {
+        /* 让整个元素完全透明。 */
+        opacity: 0;
+        /* 在垂直方向移动，负值向上。 */
+        transform: translateY(4px);
+    }
+
+    /* 动画结束时的状态。 */
+    to {
+        /* 让整个元素完全不透明。 */
+        opacity: 1;
+        /* 在垂直方向移动，负值向上。 */
+        transform: translateY(0);
+    }
+}
+
+/* 提示条从右侧移入并逐渐显示。 */
+@keyframes notification-in {
+
+    /* 动画开始时的状态。 */
+    from {
+        /* 让整个元素完全透明。 */
+        opacity: 0;
+        /* 在水平方向移动，正值向右。 */
+        transform: translateX(18px);
+    }
+
+    /* 动画结束时的状态。 */
+    to {
+        /* 让整个元素完全不透明。 */
+        opacity: 1;
+        /* 在水平方向移动，正值向右。 */
+        transform: translateX(0);
+    }
+}
+
+/* 提示条向右移出并逐渐淡出。 */
+@keyframes notification-out {
+
+    /* 动画开始时的状态。 */
+    from {
+        /* 让整个元素完全不透明。 */
+        opacity: 1;
+        /* 在水平方向移动，正值向右。 */
+        transform: translateX(0);
+    }
+
+    /* 动画结束时的状态。 */
+    to {
+        /* 让整个元素完全透明。 */
+        opacity: 0;
+        /* 在水平方向移动，正值向右。 */
+        transform: translateX(18px);
+    }
+}
+
+/* 番茄钟运行时的指示点呼吸动画。 */
+@keyframes pomo-pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.55;
+        transform: scale(0.85);
+    }
+}
+
+/* 视口宽度不超过 620px 时，优化窄屏搜索胶囊与待办表单布局。 */
 @media (max-width: 620px) {
-    body { padding-right: 12px; padding-left: 12px; }
-    .search-wrapper, .input-wrapper { grid-template-columns: 1fr 1fr; }
-    .search-input, #todoInput { grid-column: 1 / -1; grid-row: 1; }
-    .search-engine-select { grid-column: 1; grid-row: 2; }
-    .search-btn, .add-btn { min-height: 47px; grid-column: 2; grid-row: 2; }
-    .input-wrapper .priority-select { grid-column: 1; grid-row: 2; }
-    .input-wrapper .add-btn { grid-column: 2; grid-row: 2; }
-    .header { align-items: center; }
-    .todo-item { gap: 8px; padding: 11px 9px; }
-    .delete-btn { opacity: 0.8; }
+
+    .footer {
+        gap: 6px;
+    }
+
+    body {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    /* 窄屏下搜索胶囊保持优雅单行，隐藏“搜索”文字仅保留放大镜图标。 */
+    .search-pill {
+        padding: 5px 6px 5px 9px;
+    }
+
+    .search-pill .search-engine-select {
+        font-size: 0.84rem;
+        padding: 8px 4px;
+    }
+
+    .search-pill .search-input {
+        font-size: 0.92rem;
+        padding: 9px 6px;
+    }
+
+    .search-pill .search-btn {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+    }
+
+    .search-btn-label {
+        display: none;
+    }
+
+    /* 窄屏下待办添加主行纵向排布，保证按钮易点击。 */
+    .todo-main-row {
+        grid-template-columns: 1fr;
+    }
+
+    .todo-main-row .add-btn {
+        min-height: 44px;
+    }
+
+    .todo-due-field {
+        flex: 1 1 200px;
+    }
+
+    .todo-due-field .due-input {
+        width: 100%;
+    }
+
+    /* 让窄屏待办标题区的元素对齐到中间。 */
+    .header {
+        /* 让子项沿交叉轴对齐到中间。 */
+        align-items: center;
+    }
+
+    /* 缩小待办行内部的间距和留白。 */
+    .todo-item {
+        /* 设置相邻子项之间的间距。 */
+        gap: 8px;
+        /* 按简写顺序给内容四周留白，两个值时分别管上下和左右。 */
+        padding: 11px 9px;
+    }
+
+    /* 窄屏时提高编辑与删除按钮平时的可见度。 */
+    .row-action-btn {
+        opacity: 0.8;
+    }
+
+    /* 窄屏下待办头部操作按钮与标题允许换行。 */
+    .header {
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    /* 窄屏下管理弹窗表单切换为单列。 */
+    .shortcut-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* 窄屏下缩小底部三个设置胶囊的水平内边距。 */
+    .theme-toggle {
+        padding: 0 11px;
+        gap: 6px;
+        font-size: 0.82rem;
+    }
 }
 
 /* 用户开启减少动态效果时，缩短动画和过渡时间。 */
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+
+    /* 给普通元素和伪元素都应用减少动态效果的设置。 */
+    *,
+    *::before,
+    *::after {
+        /* 让程序触发的滚动直接到达目标位置。 */
         scroll-behavior: auto !important;
+        /* 用极短的时长覆盖原动画，减少画面运动。 */
         animation-duration: 0.01ms !important;
+        /* 将动画限制为一次播放。 */
         animation-iteration-count: 1 !important;
+        /* 把过渡时间缩短到几乎立即完成。 */
         transition-duration: 0.01ms !important;
     }
 }

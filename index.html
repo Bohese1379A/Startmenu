@@ -1,203 +1,412 @@
 <!DOCTYPE html>
+<!-- lang 告诉浏览器和辅助技术，这份 HTML 的主要语言是简体中文。 -->
 <html lang="zh-CN">
 
 <head>
     <!-- 页面配置包括字符编码、手机屏幕的显示范围和标签页标题。 -->
+    <!-- 使用 UTF-8 解读文件，避免中文等字符显示乱码。 -->
     <meta charset="UTF-8">
+    <!-- 让移动浏览器用设备宽度布局，并以正常缩放比例显示页面。 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 给支持的浏览器提供界面主题色，theme.js 可以更新这个值。 -->
     <meta name="theme-color" content="#101426">
+    <!-- 页面摘要可以供搜索引擎等工具使用。 -->
     <meta name="description" content="Bohese 的个人起始页，包含搜索、待办和常用入口。">
+    <!-- title 是浏览器标签页上的标题。 -->
     <title>StartMenu · Bohese</title>
     <!-- 先读取已保存的主题，再加载 CSS，让页面按选中的配色显示。 -->
-    <script src="theme.js?v=20261116b"></script>
-    <link rel="stylesheet" href="style.css?v=particles1">
+    <script src="theme.js?v=20261201d"></script>
+    <!-- 加载外部 CSS，问号后面的版本标记用于区分资源版本。 -->
+    <link rel="stylesheet" href="style.css?v=20261201d">
 </head>
 
 <body>
     <!-- 粒子背景的画布由 canvasStar.js 绘制。 -->
     <canvas id="canvas" aria-hidden="true"></canvas>
 
+    <!-- main 是网页的主体，page-shell 类用于设置整体宽度。 -->
     <main class="page-shell">
-        <!-- 搜索区包含标题、快捷键提示和表单，提交动作由 script.js 处理。 -->
-        <section class="search-container" aria-labelledby="searchTitle">
-            <div class="eyebrow">BOHESE / STARTMENU</div>
-            <h1 id="searchTitle">今天，想从哪里开始？</h1>
-            <p class="search-hint">按 <kbd>/</kbd> 快速聚焦搜索框</p>
+        <!-- 顶部参考青柠起始页布局：居中大号时钟、简洁日期问候与悬浮毛玻璃胶囊搜索栏。 -->
+        <section class="hero-section" aria-labelledby="searchTitle">
+            <div class="hero-clock-area">
+                <button id="liveClockBtn" class="hero-clock-btn" type="button" title="点击切换是否显示秒数"
+                    aria-label="当前时间，点击可切换是否显示秒数">
+                    <time id="liveClock" class="hero-clock">
+                        <span id="clockMain">--:--</span><span id="clockSeconds" class="hero-clock-sec" hidden>:--</span>
+                    </time>
+                </button>
+                <p class="hero-greeting-line">
+                    <span id="heroDate" class="hero-date"></span>
+                    <span class="hero-sep" aria-hidden="true">·</span>
+                    <span id="searchTitle" class="hero-greeting">今天，想从哪里开始？</span>
+                </p>
+            </div>
 
-            <form id="searchForm" class="search-wrapper" role="search">
+            <!-- 一体式圆角胶囊搜索表单，提交动作由 script.js 处理。 -->
+            <form id="searchForm" class="search-pill" role="search">
+                <!-- label 的 for 对应下拉菜单的 id，视觉隐藏的文字仍可供屏幕阅读器使用。 -->
                 <label class="visually-hidden" for="searchEngine">搜索引擎</label>
+                <!-- select 提供搜索引擎下拉菜单，JavaScript 通过 id 找到它。 -->
                 <select id="searchEngine" class="search-engine-select" aria-label="选择搜索引擎">
                     <option value="bing" selected>Bing</option>
                     <option value="baidu">百度</option>
                     <option value="yandex">Yandex</option>
                     <option value="google">Google</option>
                 </select>
+                <span class="search-pill-divider" aria-hidden="true"></span>
+                <!-- 把“搜索内容”这个标签与搜索输入框关联起来。 -->
                 <label class="visually-hidden" for="searchInput">搜索内容</label>
-                <input type="search" id="searchInput" class="search-input" placeholder="搜索内容..."
+                <input type="search" id="searchInput" class="search-input" placeholder="搜索内容、输入 g / b / gh 指令或网址..."
                     autocomplete="off" spellcheck="false">
-                <button id="searchBtn" class="search-btn" type="submit">
+                <!-- submit 按钮会提交表单，由 script.js 接管搜索。 -->
+                <button id="searchBtn" class="search-btn" type="submit" aria-label="搜索">
                     <span aria-hidden="true">⌕</span>
-                    <span>搜索</span>
+                    <span class="search-btn-label">搜索</span>
                 </button>
             </form>
+
+            <!-- 搜索提示与打开方式开关居中轻盈排布。 -->
+            <div class="search-meta-row">
+                <p id="searchHint" class="search-hint">按 <kbd>/</kbd> 聚焦 · 支持 <code>g</code> / <code>b</code> / <code>gh</code> / <code>bd</code> 前缀或网址直达</p>
+                <label class="search-target-toggle" title="切换搜索结果打开方式">
+                    <input type="checkbox" id="searchNewTab" checked>
+                    <span>新标签打开</span>
+                </label>
+            </div>
         </section>
 
-        <!-- 待办区包含日期、展开按钮、添加表单、筛选按钮和任务列表。 -->
+        <!-- 常用快捷入口紧随搜索栏下方，触手可及。 -->
+        <nav class="footer shortcuts-bar" aria-label="常用入口">
+            <div id="shortcutList" class="shortcut-list"></div>
+            <button id="manageShortcutsBtn" class="footer-link footer-manage-btn" type="button"
+                aria-label="管理常用入口" title="自定义常用入口">
+                <span class="footer-icon" aria-hidden="true">＋</span><span>管理</span>
+            </button>
+        </nav>
+
+        <!-- 待办区包含日期、番茄钟、展开按钮、添加表单、筛选排序按钮和任务列表。 -->
         <section class="todo-container" aria-labelledby="appTitle">
+            <!-- container 给整个待办区域提供卡片样式。 -->
             <div class="container">
+                <!-- header 放待办区的标题、未完成徽章、日期和展开按钮。 -->
                 <header class="header">
                     <div>
                         <p class="section-kicker">今日专注</p>
-                        <h2 id="appTitle">我的待办</h2>
+                        <div class="header-title-row">
+                            <!-- section 的 aria-labelledby 指向这个标题。 -->
+                            <h2 id="appTitle">我的待办</h2>
+                            <!-- 折叠时也能一眼看到未完成数量。 -->
+                            <span id="todoSummaryBadge" class="todo-summary-badge" hidden></span>
+                        </div>
+                        <!-- 日期留空，页面加载时由 script.js 根据当前日期填入。 -->
                         <p class="date" id="currentDate"></p>
                     </div>
-                    <button id="toggleTodoBtn" class="toggle-todo-btn collapsed" type="button"
-                        aria-expanded="false" aria-controls="todoContent">
-                        <span class="toggle-icon" aria-hidden="true">⌄</span>
-                        <span class="toggle-text">展开</span>
-                    </button>
+                    <div class="header-actions">
+                        <!-- 轻量番茄钟切换按钮，显示实时倒计时。 -->
+                        <button id="pomoToggleBtn" class="pomo-chip-btn" type="button" aria-expanded="false"
+                            aria-controls="pomoPanel" title="展开或收起番茄钟">
+                            <span class="pomo-dot" aria-hidden="true"></span>
+                            <span id="pomoChipTime">25:00</span>
+                        </button>
+                        <!-- 按钮初始处于折叠状态，aria-controls 指明它控制的区域。 -->
+                        <button id="toggleTodoBtn" class="toggle-todo-btn collapsed" type="button" aria-expanded="false"
+                            aria-controls="todoContent">
+                            <!-- 箭头负责视觉提示，文字随面板开合切换。 -->
+                            <span class="toggle-icon" aria-hidden="true">⌄</span>
+                            <span class="toggle-text">展开</span>
+                        </button>
+                    </div>
                 </header>
 
-                <div id="todoContent" class="todo-panel-content collapsed">
-                    <form id="todoForm" class="input-section">
-                        <label class="visually-hidden" for="todoInput">任务内容</label>
-                        <div class="input-wrapper">
-                            <input type="text" id="todoInput" placeholder="输入任务内容..." autocomplete="off"
-                                maxlength="200">
-                            <label class="visually-hidden" for="prioritySelect">任务优先级</label>
-                            <select id="prioritySelect" class="priority-select" aria-label="任务优先级">
-                                <option value="low">低</option>
-                                <option value="medium" selected>中</option>
-                                <option value="high">高</option>
-                            </select>
-                            <button id="addBtn" class="add-btn" type="submit">
-                                <span aria-hidden="true">+</span> 添加任务
-                            </button>
+                <!-- 轻量番茄钟面板，可独立于待办列表展开使用。 -->
+                <div id="pomoPanel" class="pomo-panel" hidden>
+                    <div class="pomo-modes" role="group" aria-label="计时模式">
+                        <button class="pomo-mode-btn active" type="button" data-pomo-mode="focus">专注 25m</button>
+                        <button class="pomo-mode-btn" type="button" data-pomo-mode="short">短休 5m</button>
+                        <button class="pomo-mode-btn" type="button" data-pomo-mode="long">长休 15m</button>
+                    </div>
+                    <div class="pomo-display-row">
+                        <div id="pomoTimeDisplay" class="pomo-time" aria-live="off">25:00</div>
+                        <div class="pomo-controls">
+                            <button id="pomoStartBtn" class="pomo-action-btn pomo-primary" type="button">开始专注</button>
+                            <button id="pomoResetBtn" class="pomo-action-btn" type="button">重置</button>
                         </div>
-                    </form>
-
-                    <div class="filter-section" aria-label="任务筛选">
-                        <button class="filter-btn active" type="button" data-filter="all">全部任务</button>
-                        <button class="filter-btn" type="button" data-filter="active">未完成</button>
-                        <button class="filter-btn" type="button" data-filter="completed">已完成</button>
                     </div>
+                </div>
 
-                    <div class="stats-section">
-                        <span id="statsText" aria-live="polite">还没有任务</span>
-                        <button id="clearCompletedBtn" class="clear-btn" type="button" hidden>清空已完成</button>
-                    </div>
+                <!-- 这个容器包住可折叠部分，JavaScript 通过切换 collapsed 类和 inert 属性控制显示与聚焦。 -->
+                <div id="todoContent" class="todo-panel-content collapsed" inert>
+                    <div class="todo-panel-inner">
+                        <!-- 这里是添加任务的表单，第一行输入正文与提交，第二行紧凑选择优先级与截止时间。 -->
+                        <form id="todoForm" class="input-section">
+                            <div class="todo-main-row">
+                                <!-- label 与输入框配对，告诉使用辅助技术的用户要输入什么。 -->
+                                <label class="visually-hidden" for="todoInput">任务内容</label>
+                                <!-- maxlength 限制任务文本的长度，placeholder 提供输入提示。 -->
+                                <input type="text" id="todoInput" placeholder="输入任务内容..." autocomplete="off"
+                                    maxlength="200">
+                                <!-- 这个按钮提交待办表单，前面的加号用于装饰。 -->
+                                <button id="addBtn" class="add-btn" type="submit">
+                                    <span aria-hidden="true">+</span> 添加任务
+                                </button>
+                            </div>
+                            <div class="todo-meta-inputs">
+                                <!-- 紧凑的优先级选择器，不再占用多余宽度。 -->
+                                <label class="todo-meta-field" for="prioritySelect">
+                                    <span class="meta-field-label">优先级</span>
+                                    <select id="prioritySelect" class="priority-select" aria-label="任务优先级">
+                                        <option value="low">低</option>
+                                        <option value="medium" selected>中</option>
+                                        <option value="high">高</option>
+                                    </select>
+                                </label>
+                                <!-- 截止时间编辑区，支持精确时间与一键快捷填充。 -->
+                                <div class="todo-due-editor">
+                                    <label class="todo-meta-field todo-due-field" for="todoDueInput">
+                                        <span class="meta-field-label">截止时间</span>
+                                        <input type="datetime-local" id="todoDueInput" class="due-input"
+                                            aria-label="任务截止时间">
+                                    </label>
+                                    <div class="due-quick-actions" role="group" aria-label="快捷截止时间">
+                                        <button type="button" class="due-quick-btn" data-due-preset="today">今晚</button>
+                                        <button type="button" class="due-quick-btn" data-due-preset="tomorrow">明晚</button>
+                                        <button type="button" id="clearDueBtn" class="due-quick-btn due-clear-btn"
+                                            hidden aria-label="清除截止时间">清除</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
 
-                    <!-- script.js 会根据当前筛选结果，把任务条目填入这个列表。 -->
-                    <ul id="todoList" class="todo-list" aria-live="polite"></ul>
+                        <!-- 筛选与排序控件放在同一行。 -->
+                        <div class="filter-bar">
+                            <!-- data-filter 保存每个按钮对应的筛选条件，JavaScript 会读取它。 -->
+                            <div class="filter-section" aria-label="任务筛选">
+                                <button class="filter-btn active" type="button" data-filter="all">全部任务</button>
+                                <button class="filter-btn" type="button" data-filter="active">未完成</button>
+                                <button class="filter-btn" type="button" data-filter="completed">已完成</button>
+                            </div>
+                            <button id="sortTodoBtn" class="sort-btn" type="button" aria-pressed="false"
+                                title="切换按优先级与未完成状态排序">按优先级排序</button>
+                        </div>
 
-                    <div id="emptyState" class="empty-state">
-                        <div class="empty-icon" aria-hidden="true">✦</div>
-                        <p id="emptyText">还没有任务</p>
-                        <p class="empty-subtitle" id="emptySubtitle">添加第一个任务吧！</p>
+                        <!-- 统计与清空按钮放在一组，由 JavaScript 更新内容和显示状态。 -->
+                        <div class="stats-section">
+                            <!-- aria-live 让屏幕阅读器在合适的时机播报统计变化。 -->
+                            <span id="statsText" aria-live="polite">还没有任务</span>
+                            <!-- 清空按钮初始隐藏，有已完成任务时由 JavaScript 显示。 -->
+                            <button id="clearCompletedBtn" class="clear-btn" type="button" hidden>清空已完成</button>
+                        </div>
+
+                        <!-- script.js 会根据当前筛选结果，把任务条目填入这个列表。 -->
+                        <ul id="todoList" class="todo-list" aria-live="polite"></ul>
+
+                        <!-- 没有可显示的任务时展示这个空状态，提示文字会随筛选条件改变。 -->
+                        <div id="emptyState" class="empty-state">
+                            <!-- 星形图标用于装饰，辅助技术可以直接读下面的文字。 -->
+                            <div class="empty-icon" aria-hidden="true">✦</div>
+                            <p id="emptyText">还没有任务</p>
+                            <p class="empty-subtitle" id="emptySubtitle">添加第一个任务吧！</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
-
-        <!-- 常用入口用 a 标签创建，href 指定点击后打开的地址。 -->
-        <footer class="footer" aria-label="常用入口">
-            <a href="https://www.bilibili.com" target="_blank" rel="noopener noreferrer" class="footer-link bilibili-link">
-                <span class="footer-icon" aria-hidden="true">B</span><span>bilibili</span>
-            </a>
-            <a href="https://www.zhihu.com" target="_blank" rel="noopener noreferrer" class="footer-link zhihu-link">
-                <span class="footer-icon" aria-hidden="true">知</span><span>知乎</span>
-            </a>
-            <a href="https://weibo.com" target="_blank" rel="noopener noreferrer" class="footer-link weibo-link">
-                <span class="footer-icon" aria-hidden="true">微</span><span>微博</span>
-            </a>
-            <a href="orpheus://daily" class="footer-link netease-link">
-                <span class="footer-icon" aria-hidden="true">音</span><span>网易云</span>
-            </a>
-            <a href="https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/Creating_links"
-                target="_blank" rel="noopener noreferrer" class="footer-link mdn-link">
-                <span class="footer-icon" aria-hidden="true">M</span><span>MDN 网页入门</span>
-            </a>
-        </footer>
     </main>
 
-    <div class="settings-dock">
-    <!-- 主题面板提供预设配色和莫奈取色，由 theme.js 控制。 -->
-    <div id="themePicker" hidden>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-expanded="false" aria-controls="themePanel">
-            <span class="theme-dot" aria-hidden="true"></span>
-            <span>主题</span>
-            <span class="theme-chevron" aria-hidden="true"></span>
-        </button>
-        <section class="theme-panel" id="themePanel" aria-labelledby="themeTitle" hidden>
-            <h2 id="themeTitle">主题配色</h2>
-            <p>选择起始页的外观</p>
-            <div class="theme-options" role="group" aria-label="可选主题">
-                <button class="theme-option" type="button" data-theme-choice="light" aria-pressed="false">
-                    <span class="theme-swatch" data-palette="light" aria-hidden="true"></span><span>极简浅色</span>
-                </button>
-                <button class="theme-option" type="button" data-theme-choice="dark" aria-pressed="false">
-                    <span class="theme-swatch" data-palette="dark" aria-hidden="true"></span><span>石墨深色</span>
-                </button>
-                <button class="theme-option" type="button" data-theme-choice="blue" aria-pressed="false">
-                    <span class="theme-swatch" data-palette="blue" aria-hidden="true"></span><span>科技蓝</span>
-                </button>
-                <button class="theme-option" type="button" data-theme-choice="violet" aria-pressed="true">
-                    <span class="theme-swatch" data-palette="violet" aria-hidden="true"></span><span>柔和紫</span>
-                </button>
-                <button class="theme-option theme-option-monet" id="monetToggle" type="button"
-                    aria-expanded="false" aria-controls="monetControls">
-                    <span class="theme-swatch" data-palette="monet" aria-hidden="true"></span><span>莫奈取色</span>
-                </button>
+    <!-- 常用入口自定义管理弹窗，使用原生 dialog 元素支持键盘 Esc 与焦点管理。 -->
+    <dialog id="shortcutDialog" class="shortcut-dialog" aria-labelledby="shortcutDialogTitle">
+        <div class="dialog-header">
+            <div>
+                <h2 id="shortcutDialogTitle">常用入口管理</h2>
+                <p>新增、编辑或拖动调整常用快捷入口顺序</p>
             </div>
-            <div class="monet-controls" id="monetControls" hidden>
-                <p>从桌面强调色或壁纸生成配色。</p>
-                <div class="monet-actions">
-                    <button id="sampleDesktop" type="button" hidden>屏幕吸色</button>
-                    <button id="selectWallpaper" type="button">选择壁纸</button>
-                    <input id="wallpaperFile" type="file" accept="image/*" hidden>
-                    <label class="monet-color-label">手选 <input id="monetColor" type="color" value="#5879b9" aria-label="手动选择主题颜色"></label>
-                </div>
-                <p id="monetStatus" role="status" hidden></p>
-                <button class="monet-use" id="useMonet" type="button" hidden>应用上次取色</button>
-            </div>
-        </section>
-    </div>
+            <button id="closeShortcutDialog" class="dialog-close-btn" type="button" aria-label="关闭弹窗">×</button>
+        </div>
 
-    <!-- 粒子面板提供数量、速度和鼠标吸附设置，由 canvasStar.js 控制。 -->
-    <div id="particlePicker" hidden>
-        <button class="theme-toggle" id="particleToggle" type="button" aria-expanded="false" aria-controls="particlePanel">
-            <svg class="particle-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M3 5l9-2-4 10z" fill="none" stroke="currentColor"></path>
-                <g fill="currentColor"><circle cx="3" cy="5" r="2"></circle><circle cx="12" cy="3" r="2"></circle><circle cx="8" cy="13" r="2"></circle></g>
-            </svg>
-            <span>粒子</span>
-            <span class="theme-chevron" aria-hidden="true"></span>
-        </button>
-        <section class="theme-panel" id="particlePanel" aria-labelledby="particleTitle" hidden>
-            <h2 id="particleTitle">粒子设置</h2>
-            <p>拖动滑块，实时调整背景</p>
-            <div class="particle-field">
-                <label for="particleCount">粒子数量</label>
-                <output id="particleCountValue" for="particleCount" aria-live="off"></output>
-                <input id="particleCount" type="range" min="0" max="300" step="1" value="55">
+        <form id="shortcutForm" class="shortcut-form">
+            <input type="hidden" id="shortcutEditId">
+            <div class="shortcut-form-grid">
+                <label class="form-field">
+                    <span>名称</span>
+                    <input type="text" id="shortcutName" placeholder="例如：GitHub" maxlength="24" required>
+                </label>
+                <label class="form-field">
+                    <span>图标字 / Emoji</span>
+                    <input type="text" id="shortcutIcon" placeholder="留空自动取首字" maxlength="4">
+                </label>
+                <label class="form-field form-field-wide">
+                    <span>网址（支持 https:// 或自定义协议）</span>
+                    <input type="text" id="shortcutUrl" placeholder="例如：github.com 或 orpheus://daily" required>
+                </label>
+                <label class="form-field">
+                    <span>按钮配色</span>
+                    <div class="color-field-row">
+                        <input type="color" id="shortcutColor" value="#4f46e5" aria-label="选择入口颜色">
+                        <div class="preset-colors" id="shortcutColorPresets" aria-label="预设配色">
+                            <button type="button" data-color="#fb7299" style="--swatch:#fb7299" aria-label="粉色"></button>
+                            <button type="button" data-color="#0084ff" style="--swatch:#0084ff" aria-label="蓝色"></button>
+                            <button type="button" data-color="#e6162d" style="--swatch:#e6162d" aria-label="红色"></button>
+                            <button type="button" data-color="#4f46e5" style="--swatch:#4f46e5" aria-label="靛蓝"></button>
+                            <button type="button" data-color="#168358" style="--swatch:#168358" aria-label="绿色"></button>
+                            <button type="button" data-color="#24292f" style="--swatch:#24292f" aria-label="石墨黑"></button>
+                        </div>
+                    </div>
+                </label>
             </div>
-            <div class="particle-field">
-                <label for="particleSpeed">平均速度</label>
-                <output id="particleSpeedValue" for="particleSpeed" aria-live="off">1×</output>
-                <input id="particleSpeed" type="range" min="0" max="3" step="0.1" value="1" aria-describedby="particleSpeedHint">
-                <small id="particleSpeedHint" hidden>系统已开启减少动态效果，粒子保持静止。</small>
+            <div class="shortcut-form-actions">
+                <button type="submit" id="shortcutSubmitBtn" class="add-btn shortcut-save-btn">添加入口</button>
+                <button type="button" id="shortcutCancelEditBtn" class="secondary-btn" hidden>取消编辑</button>
             </div>
-            <label class="particle-attraction" for="particleAttraction">
-                <span>鼠标吸附<small>让附近粒子向光标靠拢</small></span>
-                <input id="particleAttraction" type="checkbox" role="switch">
-            </label>
-        </section>
-    </div>
+        </form>
+
+        <div class="dialog-list-header">
+            <span>已有入口（可拖动排序）</span>
+            <button type="button" id="resetShortcutsBtn" class="text-danger-btn">恢复默认</button>
+        </div>
+        <ul id="shortcutManageList" class="shortcut-manage-list"></ul>
+    </dialog>
+
+    <!-- 把主题和粒子设置按钮放在同一个底部区域。 -->
+    <div class="settings-dock">
+        <!-- 主题面板提供预设配色和莫奈取色，由 theme.js 控制。 -->
+        <div id="themePicker" hidden>
+            <!-- 主题按钮控制 themePanel，初始 aria-expanded 为 false。 -->
+            <button class="theme-toggle" id="themeToggle" type="button" aria-expanded="false"
+                aria-controls="themePanel">
+                <span class="theme-dot" aria-hidden="true"></span>
+                <span>主题</span>
+                <span class="theme-chevron" aria-hidden="true"></span>
+            </button>
+            <!-- 主题面板初始隐藏，用其中的标题给面板命名。 -->
+            <section class="theme-panel" id="themePanel" aria-labelledby="themeTitle" hidden>
+                <h2 id="themeTitle">主题配色</h2>
+                <p>选择起始页的外观</p>
+                <!-- 把可选的主题按钮标成一组。 -->
+                <div class="theme-options" role="group" aria-label="可选主题">
+                    <!-- data-theme-choice 提供切换用的主题名，aria-pressed 表示当前是否选中。 -->
+                    <button class="theme-option" type="button" data-theme-choice="light" aria-pressed="false">
+                        <!-- data-palette 为色样选择配色，后面的文字是用户看到的主题名称。 -->
+                        <span class="theme-swatch" data-palette="light" aria-hidden="true"></span><span>极简浅色</span>
+                    </button>
+                    <!-- 深色主题的选项和对应的色样使用 dark 这一标记。 -->
+                    <button class="theme-option" type="button" data-theme-choice="dark" aria-pressed="false">
+                        <span class="theme-swatch" data-palette="dark" aria-hidden="true"></span><span>石墨深色</span>
+                    </button>
+                    <!-- 科技蓝主题的选项和色样使用 blue 这一标记。 -->
+                    <button class="theme-option" type="button" data-theme-choice="blue" aria-pressed="false">
+                        <span class="theme-swatch" data-palette="blue" aria-hidden="true"></span><span>科技蓝</span>
+                    </button>
+                    <!-- 柔和紫在页面初始标记中选中，启动后以脚本恢复的主题为准。 -->
+                    <button class="theme-option" type="button" data-theme-choice="violet" aria-pressed="true">
+                        <span class="theme-swatch" data-palette="violet" aria-hidden="true"></span><span>柔和紫</span>
+                    </button>
+                    <!-- 这个按钮负责展开莫奈取色子面板。 -->
+                    <button class="theme-option theme-option-monet" id="monetToggle" type="button" aria-expanded="false"
+                        aria-controls="monetControls">
+                        <span class="theme-swatch" data-palette="monet" aria-hidden="true"></span><span>莫奈取色</span>
+                    </button>
+                </div>
+                <!-- 莫奈取色区初始隐藏，展开后提供三种取色方式。 -->
+                <div class="monet-controls" id="monetControls" hidden>
+                    <p>从桌面强调色或壁纸生成配色。</p>
+                    <div class="monet-actions">
+                        <!-- 屏幕吸色按钮会在浏览器支持相关功能时显示。 -->
+                        <button id="sampleDesktop" type="button" hidden>屏幕吸色</button>
+                        <!-- 点击按钮后，theme.js 会打开下方隐藏的文件选择框。 -->
+                        <button id="selectWallpaper" type="button">选择壁纸</button>
+                        <!-- accept 提示文件选择器优先显示图片文件。 -->
+                        <input id="wallpaperFile" type="file" accept="image/*" hidden>
+                        <!-- 颜色输入框使用十六进制初始值，并带有供辅助技术读取的名称。 -->
+                        <label class="monet-color-label">手选 <input id="monetColor" type="color" value="#5879b9"
+                                aria-label="手动选择主题颜色"></label>
+                    </div>
+                    <!-- 状态区域用来显示取色是否成功，内容由 theme.js 填写。 -->
+                    <p id="monetStatus" role="status" hidden></p>
+                    <!-- 有保存的基础色且当前未使用莫奈主题时，可重新应用之前的取色。 -->
+                    <button class="monet-use" id="useMonet" type="button" hidden>应用上次取色</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- 粒子面板提供数量、速度和鼠标吸附设置，由 canvasStar.js 控制。 -->
+        <div id="particlePicker" hidden>
+            <!-- 粒子设置按钮控制 particlePanel 的展开和关闭。 -->
+            <button class="theme-toggle" id="particleToggle" type="button" aria-expanded="false"
+                aria-controls="particlePanel">
+                <!-- 用 SVG 矢量图形画出粒子图标，viewBox 定义内部坐标范围。 -->
+                <svg class="particle-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                    <!-- 用一条闭合路径画出三个点之间的连线。 -->
+                    <path d="M3 5l9-2-4 10z" fill="none" stroke="currentColor"></path>
+                    <!-- g 把三个圆点编成一组，共用当前文字颜色。 -->
+                    <g fill="currentColor">
+                        <circle cx="3" cy="5" r="2"></circle>
+                        <circle cx="12" cy="3" r="2"></circle>
+                        <circle cx="8" cy="13" r="2"></circle>
+                    </g>
+                </svg>
+                <span>粒子</span>
+                <span class="theme-chevron" aria-hidden="true"></span>
+            </button>
+            <!-- 粒子控制面板初始隐藏，用面板标题作为可访问名称。 -->
+            <section class="theme-panel" id="particlePanel" aria-labelledby="particleTitle" hidden>
+                <h2 id="particleTitle">粒子设置</h2>
+                <p>拖动滑块，实时调整背景</p>
+                <!-- 这一组用 label、output 和滑块表示粒子数量。 -->
+                <div class="particle-field">
+                    <label for="particleCount">粒子数量</label>
+                    <!-- output 显示当前粒子数量，数值由 JavaScript 更新。 -->
+                    <output id="particleCountValue" for="particleCount" aria-live="off"></output>
+                    <!-- range 是滑块，min、max 和 step 分别设置起点、上限和每步变化量。 -->
+                    <input id="particleCount" type="range" min="0" max="300" step="1" value="55">
+                </div>
+                <!-- 这一组管理平均速度，读数用倍率表示。 -->
+                <div class="particle-field">
+                    <label for="particleSpeed">平均速度</label>
+                    <!-- output 初始显示一倍速。 -->
+                    <output id="particleSpeedValue" for="particleSpeed" aria-live="off">1×</output>
+                    <!-- 速度滑块可按 0.1 倍调整，并关联下面的说明。 -->
+                    <input id="particleSpeed" type="range" min="0" max="3" step="0.1" value="1"
+                        aria-describedby="particleSpeedHint">
+                    <!-- 系统偏好减少动态效果时，脚本显示这条提示。 -->
+                    <small id="particleSpeedHint" hidden>系统已开启减少动态效果，粒子保持静止。</small>
+                </div>
+                <!-- 点击标签里的文字也可以切换鼠标吸附开关。 -->
+                <label class="particle-attraction" for="particleAttraction">
+                    <span>鼠标吸附<small>让附近粒子向光标靠拢</small></span>
+                    <!-- checkbox 保存开关状态，role 告诉辅助技术这是一个开关。 -->
+                    <input id="particleAttraction" type="checkbox" role="switch">
+                </label>
+            </section>
+        </div>
+
+        <!-- 数据备份面板，支持一键导出和导入本地配置与待办数据。 -->
+        <div id="backupPicker" hidden>
+            <button class="theme-toggle" id="backupToggle" type="button" aria-expanded="false"
+                aria-controls="backupPanel">
+                <svg class="particle-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M8 2v7m0 0l-2.5-2.5M8 9l2.5-2.5M3 11.5v1a1.5 1.5 0 001.5 1.5h7a1.5 1.5 0 001.5-1.5v-1"
+                        fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round"></path>
+                </svg>
+                <span>备份</span>
+                <span class="theme-chevron" aria-hidden="true"></span>
+            </button>
+            <section class="theme-panel" id="backupPanel" aria-labelledby="backupTitle" hidden>
+                <h2 id="backupTitle">数据备份与恢复</h2>
+                <p>打包导出待办、快捷入口、主题与粒子设置，换设备也能一键恢复。</p>
+                <div class="backup-actions">
+                    <button id="exportBackupBtn" class="backup-btn backup-btn-primary" type="button">导出 JSON 备份</button>
+                    <button id="importBackupBtn" class="backup-btn" type="button">导入 JSON 恢复</button>
+                    <input id="importBackupFile" type="file" accept="application/json,.json" hidden>
+                </div>
+                <p id="backupStatus" class="backup-status" role="status" hidden></p>
+            </section>
+        </div>
     </div>
 
     <!-- 先读完页面结构，再加载搜索、待办和粒子背景的脚本。 -->
-    <script src="script.js"></script>
-    <script src="canvasStar.js?v=particles3"></script>
+    <script src="script.js?v=20261201d"></script>
+    <script src="canvasStar.js?v=20261201d"></script>
 </body>
 
 </html>
